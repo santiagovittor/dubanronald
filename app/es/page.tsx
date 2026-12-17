@@ -15,8 +15,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://dubanronald.com/es",
     languages: {
-      en: "https://dubanronald.com/",
+      en: "https://dubanronald.com/en",
       es: "https://dubanronald.com/es",
+      "x-default": "https://dubanronald.com/en",
     },
   },
   openGraph: {

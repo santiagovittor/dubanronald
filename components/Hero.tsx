@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react"
 import { motion, useMotionValue, useSpring, useReducedMotion } from "motion/react"
 import { GeistSans } from "geist/font/sans"
+import { trackCtaClick } from "@/lib/tracking"
+import { typeformPopupAttributes } from "@/lib/typeform"
 
 type HeroProps = { locale?: "en" | "es" }
 
@@ -17,7 +19,7 @@ export default function Hero({ locale = "en" }: HeroProps) {
   const [isFineMouse, setIsFineMouse] = useState(false)
 
   const dotRef = useRef<HTMLSpanElement | null>(null)
-  const btnRef = useRef<HTMLAnchorElement | null>(null)
+  const btnRef = useRef<HTMLButtonElement | null>(null)
 
   const mx = useMotionValue(0)
   const my = useMotionValue(0)
@@ -56,7 +58,7 @@ export default function Hero({ locale = "en" }: HeroProps) {
     ? "Sistemas de growth, paid media y analytics para equipos que tratan al marketing como un sistema continuo, no como campañas aisladas."
     : "The ad is only half the system. We build the other half."
 
-  const ctaText = isEs ? "Escríbenos" : "Introduce your business"
+  const ctaText = isEs ? "Preséntanos tu negocio" : "Introduce your business"
 
   const wSpan = (
     word: string,
@@ -187,19 +189,23 @@ export default function Hero({ locale = "en" }: HeroProps) {
 
         {noAnim ? (
           <div style={{ marginTop: "2.5rem", display: "inline-block" }}>
-            <a
+            <button
               ref={btnRef}
-              href="mailto:hello@dubanronald.com"
+              type="button"
+              {...typeformPopupAttributes}
+              onClick={() => trackCtaClick("hero")}
               className={`${GeistSans.className} font-bold inline-block uppercase`}
               style={{
                 backgroundColor: "var(--accent)",
                 color: "var(--bg)",
                 letterSpacing: "0.08em",
                 padding: "1rem 2.5rem",
+                border: "none",
+                cursor: "pointer",
               }}
             >
               {ctaText}
-            </a>
+            </button>
           </div>
         ) : (
           <motion.div
@@ -217,19 +223,23 @@ export default function Hero({ locale = "en" }: HeroProps) {
               onMouseMove={isFineMouse ? handleMouseMove : undefined}
               onMouseLeave={isFineMouse ? handleMouseLeave : undefined}
             >
-              <a
+              <button
                 ref={btnRef}
-                href="mailto:hello@dubanronald.com"
+                type="button"
+                {...typeformPopupAttributes}
+                onClick={() => trackCtaClick("hero")}
                 className={`${GeistSans.className} font-bold inline-block uppercase`}
                 style={{
                   backgroundColor: "var(--accent)",
                   color: "var(--bg)",
                   letterSpacing: "0.08em",
                   padding: "1rem 2.5rem",
+                  border: "none",
+                  cursor: "pointer",
                 }}
               >
                 {ctaText}
-              </a>
+              </button>
             </motion.div>
           </motion.div>
         )}

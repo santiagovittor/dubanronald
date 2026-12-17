@@ -1,0 +1,63 @@
+import { hasMarketingConsent } from "@/lib/consent"
+
+type TrackingEvent = { event: string } & Record<string, string | number | boolean | undefined>
+type CapiEventName = "Lead" | "Contact"
+
+export function pushEvent(payload: TrackingEvent) {
+  window.dataLayer = window.dataLayer || []
+  window.dataLayer.push(payload)
+}
+
+export function makeEventId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID()
+  }
+  return `${Date.now()}_${Math.random().toString(16).slice(2)}`
+}
+
+function getCookie(name: string): string | undefined {
+  const match = document.cookie.match(new RegExp(`(^| )${name}=([^;]+)`))
+  return match ? decodeURIComponent(match[2]) : undefined
+}
+
+// Server-side copy of the browser event, deduplicated in Meta by event_id.
+// Only sent when the visitor accepted marketing cookies.
+function sendCapi(eventName: CapiEventName, eventId: string, method: string) {
+  if (!hasMarketingConsent()) return
+
+  const body = JSON.stringify({
+    event_name: eventName,
+    event_id: eventId,
+    event_source_url: window.location.href,
+    fbp: getCookie("_fbp"),
+    fbc: getCookie("_fbc"),
+    custom_data: { method },
+  })
+
+  if (navigator.sendBeacon) {
+    navigator.sendBeacon("/api/meta/capi", new Blob([body], { type: "application/json" }))
+    return
+  }
+
+  fetch("/api/meta/capi", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+    keepalive: true,
+  }).catch(() => undefined)
+}
+
+export function trackCtaClick(location: string) {
+  pushEvent({ event: "cta_click", cta_location: location })
+}
+
+export function trackLead(method: string, eventId: string = makeEventId()) {
+  pushEvent({ event: "generate_lead", lead_method: method, event_id: eventId })
+  sendCapi("Lead", eventId, method)
+}
+
+export function trackContact(method: "email" | "whatsapp") {
+  const eventId = makeEventId()
+  pushEvent({ event: "contact_click", contact_method: method, event_id: eventId })
+  sendCapi("Contact", eventId, method)
+}

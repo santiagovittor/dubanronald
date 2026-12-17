@@ -2,6 +2,8 @@
 
 import { motion, useReducedMotion } from "motion/react"
 import { GeistSans } from "geist/font/sans"
+import { trackContact, trackCtaClick } from "@/lib/tracking"
+import { typeformPopupAttributes } from "@/lib/typeform"
 
 type ContactSectionProps = {
   locale?: "en" | "es"
@@ -124,8 +126,9 @@ export default function ContactSection({ locale = "en" }: ContactSectionProps) {
           </div>
 
           <button
-            data-tf-popup="D4JyowCQ"
-            data-tf-size="60"
+            type="button"
+            {...typeformPopupAttributes}
+            onClick={() => trackCtaClick("contact")}
             style={{
               backgroundColor: "var(--accent)",
               color: "var(--bg)",
@@ -148,6 +151,7 @@ export default function ContactSection({ locale = "en" }: ContactSectionProps) {
           {fallbackPrefix}{" "}
           <a
             href="mailto:hello@dubanronald.com"
+            onClick={() => trackContact("email")}
             className="hover:underline"
             style={{ color: "var(--muted)" }}
           >

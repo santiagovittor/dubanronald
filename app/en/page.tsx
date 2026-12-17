@@ -13,6 +13,14 @@ export const metadata: Metadata = {
   title: "Duban Ronald | Growth systems for digital acquisition",
   description:
     "Digital acquisition, paid media, and performance infrastructure for teams that treat marketing as a system, not a campaign.",
+  alternates: {
+    canonical: "https://dubanronald.com/en",
+    languages: {
+      en: "https://dubanronald.com/en",
+      es: "https://dubanronald.com/es",
+      "x-default": "https://dubanronald.com/en",
+    },
+  },
 }
 
 export default function HomeEn() {

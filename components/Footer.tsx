@@ -1,11 +1,13 @@
 import FilmRebate from "@/components/FilmRebate"
+import CookieSettingsButton from "@/components/CookieSettingsButton"
 
 type FooterProps = {
   locale?: "en" | "es"
 }
 
-export default function Footer({ locale: _locale = "en" }: FooterProps) {
+export default function Footer({ locale = "en" }: FooterProps) {
   const year = new Date().getFullYear()
+  const isEs = locale === "es"
 
   return (
     <footer style={{ backgroundColor: "var(--bg-warm)" }}>
@@ -38,14 +40,15 @@ export default function Footer({ locale: _locale = "en" }: FooterProps) {
             </span>
           </div>
 
-          <span
-            style={{
-              color: "var(--muted)",
-              fontSize: "0.875rem",
-            }}
-          >
-            © {year} Duban Ronald
-          </span>
+          <div className="flex flex-col gap-1 sm:items-end">
+            <span style={{ color: "var(--muted)", fontSize: "0.875rem" }}>© {year} Duban Ronald</span>
+            <div className="flex gap-4">
+              <a href={isEs ? "/es/cookies" : "/cookies"} className="hover:underline" style={{ color: "var(--muted)", fontSize: "0.875rem" }}>
+                {isEs ? "Política de cookies" : "Cookie policy"}
+              </a>
+              <CookieSettingsButton label={isEs ? "Configurar cookies" : "Cookie settings"} />
+            </div>
+          </div>
         </div>
       </div>
     </footer>

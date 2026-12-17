@@ -7,7 +7,8 @@ The pitch is simple: ad spend isn't the same as lead generation. Most accounts l
 ## What's in the box
 
 - Bilingual routing, English at `/en` and Spanish at `/es`, plus a dedicated `/real-estate` landing page for that vertical
-- Meta Pixel and Meta Conversions API wired server-side through `app/api/meta/capi`, so conversion events survive ad blockers and iOS tracking limits
+- Consent Mode v2 banner; GA4, Meta Pixel and Microsoft Clarity load through GTM only after consent
+- Meta Conversions API through `app/api/meta/capi` for Lead and Contact, deduplicated with the Pixel by event ID
 - GSAP-driven scroll sections and a hand-rolled mesh gradient background instead of a stock hero image
 - Cormorant Garamond for display type against Inter for body copy, on a warm analog palette (cream, deep teal, burnt orange) instead of the default SaaS blue-on-white
 
@@ -47,5 +48,3 @@ components/          Hero, Nav, Footer, Audience, Credibility, CTA, HowItWorks, 
 lib/                 Meta Pixel helpers
 copy/                homepage copy source, English and Spanish
 ```
-
-Built and maintained by [Santiago Vittor](https://github.com/santiagovittor).
