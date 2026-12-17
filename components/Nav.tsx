@@ -6,9 +6,15 @@ type NavProps = {
   locale?: "en" | "es"
   enHref?: string
   esHref?: string
+  contactHref?: string
 }
 
-export default function Nav({ locale = "en", enHref = "/", esHref = "/es" }: NavProps) {
+export default function Nav({
+  locale = "en",
+  enHref = "/",
+  esHref = "/es",
+  contactHref = "#contact",
+}: NavProps) {
   const [scrolled, setScrolled] = useState(false)
   const isEn = locale === "en"
   const contactLabel = locale === "es" ? "Contacto" : "Contact"
@@ -78,7 +84,7 @@ export default function Nav({ locale = "en", enHref = "/", esHref = "/es" }: Nav
           </div>
 
           <a
-            href="#contact"
+            href={contactHref}
             className="px-1 py-2 text-sm"
             style={{ color: "var(--muted)", transition: "color 0.2s" }}
             onMouseEnter={(e) =>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function CookiesPageEs() {
   return (
     <>
-      <Nav locale="es" enHref="/cookies" esHref="/es/cookies" />
+      <Nav locale="es" enHref="/cookies" esHref="/es/cookies" contactHref="/es#contact" />
       <CookiePolicy locale="es" />
       <Footer locale="es" />
     </>
