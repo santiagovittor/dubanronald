@@ -1,18 +1,21 @@
 // Rotary phone drawn in SVG. The handset rings on a CSS loop (globals.css) and faster on hover.
-export default function Phone() {
+// offHook leaves it still, with the handset lying next to the phone (404 page).
+export default function Phone({ offHook = false }: { offHook?: boolean }) {
   return (
     <svg
       viewBox="-20 0 280 220"
       aria-hidden="true"
       className="block h-auto w-[230px] overflow-visible md:w-[330px]"
     >
-      <g className="dr-waves" fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round">
+      {offHook ? null : (
+        <g className="dr-waves" fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round">
         <path d="M14 30 q-14 22 0 44" />
         <path d="M-2 22 q-20 30 0 60" />
         <path d="M226 30 q14 22 0 44" />
         <path d="M242 22 q20 30 0 60" />
-      </g>
-      <g className="dr-phone-body">
+        </g>
+      )}
+      <g className={offHook ? undefined : "dr-phone-body"}>
         <rect x="104" y="72" width="32" height="24" fill="var(--ink)" />
         <path d="M58 96 L182 96 L208 180 L32 180 Z" fill="var(--teal)" />
         <circle cx="120" cy="136" r="34" fill="var(--mustard)" stroke="var(--ink)" strokeWidth="3" />
@@ -36,7 +39,7 @@ export default function Phone() {
           strokeWidth="3"
         />
       </g>
-      <g className="dr-handset">
+      <g className={offHook ? undefined : "dr-handset"} transform={offHook ? "translate(-150 140) rotate(-18 120 60)" : undefined}>
         <path d="M34 68 C34 30 206 30 206 68 L192 84 C178 66 62 66 48 84 Z" fill="var(--ink)" />
       </g>
     </svg>

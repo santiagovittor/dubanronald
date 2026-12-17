@@ -286,6 +286,124 @@ body::after {
 
 .dr-input[aria-invalid="true"] { border-color: var(--orange); }
 
+/* ── Sector pages ── */
+
+.dr-sector .dr-arrow { transition: transform 0.25s ease; }
+.dr-sector:hover .dr-arrow { transform: translateX(6px); }
+
+/* Clinics: new patients drop into the diary one after another */
+@keyframes dr-slot {
+  0%, 6% { opacity: 0; transform: scale(0.4); }
+  12%, 86% { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(0.9); }
+}
+
+.dr-slot { animation: dr-slot 10s cubic-bezier(0.2, 0.8, 0.2, 1.25) infinite both; }
+
+/* Prescription pad */
+.dr-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 35px,
+    color-mix(in srgb, var(--teal) 16%, transparent) 35px 36px
+  );
+}
+
+.dr-perforated {
+  background: radial-gradient(circle at 50% 0, var(--mustard-soft) 6px, transparent 7px) 0 0 / 24px 14px repeat-x;
+}
+
+/* Renovations: blueprint grid, receipt edge, stamp, tape measure, polaroids */
+.dr-blueprint {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--cream) 11%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--cream) 11%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dr-receipt {
+  mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50% / 20px 100%;
+}
+
+@keyframes dr-stamp {
+  0% { opacity: 0; transform: scale(2.4); }
+  60% { opacity: 1; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.dr-stamp { animation: dr-stamp 0.5s ease-out 1.9s both; }
+
+@keyframes dr-pop {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.dr-pop { animation: dr-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1.35) both; }
+
+@keyframes dr-tape {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 600px 0, 600px 0; }
+}
+
+.dr-tape {
+  background-color: var(--mustard);
+  background-image:
+    linear-gradient(to right, var(--ink) 2px, transparent 2px),
+    linear-gradient(to right, var(--ink) 2px, transparent 2px);
+  background-size: 12px 28%, 60px 58%;
+  background-repeat: repeat-x;
+  animation: dr-tape 50s linear infinite;
+}
+
+.dr-polaroid {
+  transition: rotate 0.35s ease, translate 0.35s ease, scale 0.35s ease;
+}
+
+.dr-polaroid:hover {
+  rotate: 0deg;
+  translate: 0 -12px;
+  scale: 1.04;
+  z-index: 2;
+}
+
+/* Real estate: windows lighting up at night, a sign and a key tag that swing */
+@keyframes dr-window {
+  0%, 35% { background-color: var(--ink-line); box-shadow: none; }
+  42%, 78% {
+    background-color: var(--mustard);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--mustard) 60%, transparent);
+  }
+  86%, 100% { background-color: var(--ink-line); box-shadow: none; }
+}
+
+.dr-window { animation: dr-window 7s ease-in-out infinite; }
+
+.dr-sign {
+  transform-origin: 50% 0;
+  transition: rotate 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.dr-sign:hover { rotate: -1.5deg; }
+
+@keyframes dr-swing {
+  0%, 100% { rotate: -7deg; }
+  50% { rotate: 5deg; }
+}
+
+.dr-swing {
+  transform-origin: 50% 8%;
+  animation: dr-swing 5s ease-in-out infinite;
+}
+
+/* Schools: notebook paper */
+.dr-notebook {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 39px,
+    color-mix(in srgb, var(--teal) 14%, transparent) 39px 40px
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
@@ -294,7 +412,13 @@ body::after {
   .dr-handset,
   .dr-phone-body,
   .dr-waves,
-  .dr-strip {
+  .dr-strip,
+  .dr-slot,
+  .dr-stamp,
+  .dr-pop,
+  .dr-tape,
+  .dr-window,
+  .dr-swing {
     animation: none !important;
   }
 
@@ -306,7 +430,9 @@ body::after {
   .dr-note,
   .dr-promise,
   .dr-sector,
-  .dr-plus {
+  .dr-plus,
+  .dr-polaroid,
+  .dr-sign {
     transition: none !important;
   }
 }

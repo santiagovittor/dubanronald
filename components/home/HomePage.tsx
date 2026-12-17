@@ -7,6 +7,7 @@ import CtaLink from "@/components/home/CtaLink"
 import Phone from "@/components/home/Phone"
 import SectorIcon from "@/components/home/SectorIcon"
 import LeadForm from "@/components/home/LeadForm"
+import { SECTOR_ORDER, SECTOR_ROUTES, sectorCommon } from "@/lib/sectors"
 
 const PROBLEM_STYLES = [
   { card: "bg-[var(--teal)] text-[var(--cream)]", num: "text-[var(--mustard)]" },
@@ -96,14 +97,18 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <p className="mb-10 mt-5 max-w-[720px] text-lg leading-[1.6] md:text-[19px]">{t.sectors.intro}</p>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {t.sectors.items.map((item, i) => (
-                <div
+                <a
                   key={item.title}
-                  className="dr-sector flex flex-col gap-3.5 rounded-3xl border-2 border-[var(--ink)] bg-[var(--cream)] p-7"
+                  href={SECTOR_ROUTES[SECTOR_ORDER[i]][locale]}
+                  className="dr-sector flex flex-col gap-3.5 rounded-3xl border-2 border-[var(--ink)] bg-[var(--cream)] p-7 text-[var(--ink)] no-underline"
                 >
                   <SectorIcon index={i} />
                   <h3 className="dr-display m-0 text-[28px] leading-[1.1]">{item.title}</h3>
                   <p className="m-0 text-base leading-[1.6]">{item.body}</p>
-                </div>
+                  <span className="mt-auto pt-2 text-[15px] font-semibold">
+                    {sectorCommon[locale].more} {item.title.toLowerCase()} <span className="dr-arrow">→</span>
+                  </span>
+                </a>
               ))}
             </div>
             <p className="mb-0 mt-8 text-[17px]">

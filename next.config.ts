@@ -11,8 +11,8 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       { source: "/", destination: "/en", permanent: false },
-      { source: "/real-estate", destination: "/en#para-quien", permanent: true },
-      { source: "/es/real-estate", destination: "/es#para-quien", permanent: true },
+      { source: "/real-estate", destination: "/en/real-estate", permanent: true },
+      { source: "/es/real-estate", destination: "/es/inmobiliarias", permanent: true },
       { source: "/analytics-tracking", destination: "/en", permanent: true },
       { source: "/es/analytics-tracking", destination: "/es", permanent: true },
     ]
