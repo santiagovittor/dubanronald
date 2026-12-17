@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react"
 import { GeistSans } from "geist/font/sans"
 import { trackContact, trackCtaClick } from "@/lib/tracking"
-import { typeformPopupAttributes } from "@/lib/typeform"
+import { openTypeform } from "@/lib/typeform"
 
 type ContactSectionProps = {
   locale?: "en" | "es"
@@ -127,8 +127,10 @@ export default function ContactSection({ locale = "en" }: ContactSectionProps) {
 
           <button
             type="button"
-            {...typeformPopupAttributes}
-            onClick={() => trackCtaClick("contact")}
+            onClick={() => {
+              trackCtaClick("contact")
+              openTypeform()
+            }}
             style={{
               backgroundColor: "var(--accent)",
               color: "var(--bg)",

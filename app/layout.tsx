@@ -4,7 +4,6 @@ import Script from "next/script"
 import { Inter, Cormorant_Garamond } from "next/font/google"
 import MeshGradient from "@/components/MeshGradient"
 import ConsentBanner from "@/components/ConsentBanner"
-import TypeformBridge from "@/components/TypeformBridge"
 import { consentDefaultScript } from "@/lib/consent"
 
 export const viewport: Viewport = {
@@ -109,7 +108,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           strategy="afterInteractive"
         />
 
-        <TypeformBridge />
         {children}
         <ConsentBanner />
       </body>

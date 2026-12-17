@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { motion, useMotionValue, useSpring, useReducedMotion } from "motion/react"
 import { GeistSans } from "geist/font/sans"
 import { trackCtaClick } from "@/lib/tracking"
-import { typeformPopupAttributes } from "@/lib/typeform"
+import { openTypeform } from "@/lib/typeform"
 
 type HeroProps = { locale?: "en" | "es" }
 
@@ -192,8 +192,10 @@ export default function Hero({ locale = "en" }: HeroProps) {
             <button
               ref={btnRef}
               type="button"
-              {...typeformPopupAttributes}
-              onClick={() => trackCtaClick("hero")}
+              onClick={() => {
+                trackCtaClick("hero")
+                openTypeform()
+              }}
               className={`${GeistSans.className} font-bold inline-block uppercase`}
               style={{
                 backgroundColor: "var(--accent)",
@@ -226,8 +228,10 @@ export default function Hero({ locale = "en" }: HeroProps) {
               <button
                 ref={btnRef}
                 type="button"
-                {...typeformPopupAttributes}
-                onClick={() => trackCtaClick("hero")}
+                onClick={() => {
+                  trackCtaClick("hero")
+                  openTypeform()
+                }}
                 className={`${GeistSans.className} font-bold inline-block uppercase`}
                 style={{
                   backgroundColor: "var(--accent)",
