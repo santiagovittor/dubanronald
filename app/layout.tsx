@@ -1,7 +1,7 @@
 import "./globals.css"
 import type { Metadata, Viewport } from "next"
 import Script from "next/script"
-import { Gloock, Work_Sans } from "next/font/google"
+import localFont from "next/font/local"
 import ConsentBanner from "@/components/ConsentBanner"
 import { consentDefaultScript } from "@/lib/consent"
 
@@ -14,16 +14,23 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-const gloock = Gloock({
-  subsets: ["latin"],
+// Self-hosted (OFL, from Fontsource): next/font/google can't parse Google's newer font URLs on this Next version
+const gloock = localFont({
+  src: "./fonts/gloock-latin-400-normal.woff2",
   weight: "400",
   variable: "--font-gloock",
+  display: "swap",
 })
 
-const workSans = Work_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const workSans = localFont({
+  src: [
+    { path: "./fonts/work-sans-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/work-sans-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/work-sans-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/work-sans-latin-700-normal.woff2", weight: "700" },
+  ],
   variable: "--font-work-sans",
+  display: "swap",
 })
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
