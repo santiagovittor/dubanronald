@@ -129,8 +129,8 @@ export default function ClinicsPage({ locale }: { locale: Locale }) {
           </div>
           <ol className="m-0 list-none p-0">
             {t.path.steps.map((step, i) => (
-              <li key={step.title} className="group grid grid-cols-[84px_1fr] md:grid-cols-[124px_1fr]">
-                <span className="dr-display pt-0.5 text-[24px] leading-none text-[var(--teal)] md:text-[34px]">
+              <li key={step.title} className="group grid grid-cols-[92px_1fr] md:grid-cols-[150px_1fr]">
+                <span className="dr-display pt-0.5 text-[21px] leading-none text-[var(--teal)] md:text-[32px]">
                   {step.time}
                 </span>
                 <div
@@ -164,7 +164,7 @@ export default function ClinicsPage({ locale }: { locale: Locale }) {
               <ol className="dr-ruled m-0 list-none px-7 py-[18px] md:px-12">
                 {t.rx.items.map((item, i) => (
                   <li key={item.title} className="flex gap-4 py-[18px] md:gap-6">
-                    <span className="dr-display text-[30px] leading-9 text-[var(--rust)]">{i + 1}.</span>
+                    <span className="dr-display w-8 shrink-0 text-[30px] leading-9 text-[var(--rust)]">{i + 1}.</span>
                     <p className="m-0 text-[17px] leading-9">
                       <strong className="text-[19px]">{item.title}</strong> {item.body}
                     </p>

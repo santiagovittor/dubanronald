@@ -27,9 +27,9 @@ function tileColour(stage: number, i: number) {
 }
 
 const POLAROIDS = [
-  { place: "left-0 top-8", tilt: "-rotate-[7deg]" },
-  { place: "left-[28%] top-0", tilt: "rotate-[3deg]" },
-  { place: "left-[56%] top-12", tilt: "-rotate-[2deg]" },
+  { place: "left-0 top-10", tilt: "-rotate-[7deg]" },
+  { place: "left-[31%] top-0", tilt: "rotate-[3deg]" },
+  { place: "left-[61%] top-14", tilt: "-rotate-[2deg]" },
 ]
 
 export default function RenovationsPage({ locale }: { locale: Locale }) {
@@ -123,12 +123,12 @@ export default function RenovationsPage({ locale }: { locale: Locale }) {
           <div aria-hidden="true" className="dr-tape mt-14 h-14 rounded-md border-2 border-[var(--ink)] md:h-[72px]" />
           <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
             {t.filters.items.map((item) => (
-              <div key={item.title} className="group">
+              <div key={item.title} className="group flex flex-col">
                 <span
                   aria-hidden="true"
                   className="ml-7 block h-10 w-0.5 bg-[var(--ink)] transition-[height] duration-300 group-hover:h-14"
                 />
-                <div className="rounded-2xl bg-[var(--mustard-soft)] p-6 transition-colors duration-300 group-hover:bg-[var(--mustard)]">
+                <div className="flex-1 rounded-2xl bg-[var(--mustard-soft)] p-6 transition-colors duration-300 group-hover:bg-[var(--mustard)]">
                   <h3 className="dr-display m-0 text-[30px] leading-[1.05]">{item.title}</h3>
                   <p className="mb-0 mt-3 text-base leading-[1.6]">{item.body}</p>
                 </div>
@@ -143,11 +143,11 @@ export default function RenovationsPage({ locale }: { locale: Locale }) {
               <h2 className="dr-h2 text-[var(--mustard)]">{t.photos.title}</h2>
               <p className="mt-6 max-w-[520px] text-lg leading-[1.6] md:text-[19px]">{t.photos.body}</p>
             </div>
-            <div aria-hidden="true" className="relative mx-auto h-[300px] w-full max-w-[560px] sm:h-[380px] md:h-[420px]">
+            <div aria-hidden="true" className="relative mx-auto h-[300px] w-full max-w-[640px] sm:h-[360px] md:h-[400px]">
               {POLAROIDS.map((p, stage) => (
                 <figure
                   key={t.photos.captions[stage]}
-                  className={`dr-polaroid absolute m-0 w-[44%] bg-[var(--white)] p-2.5 pb-11 shadow-[6px_6px_0_var(--ink)] md:p-3 md:pb-14 ${p.place} ${p.tilt}`}
+                  className={`dr-polaroid absolute m-0 w-[39%] bg-[var(--white)] p-2.5 pb-11 shadow-[6px_6px_0_var(--ink)] md:p-3 md:pb-14 ${p.place} ${p.tilt}`}
                 >
                   <div className="grid aspect-square grid-cols-6 gap-[2px] bg-[var(--ink)] p-[2px]">
                     {Array.from({ length: TILE_COUNT }, (_, i) => (

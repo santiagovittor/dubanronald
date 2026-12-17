@@ -34,6 +34,10 @@ export default function SchoolsPage({ locale }: { locale: Locale }) {
             <span key={i} className="h-6 w-6 rounded-full bg-[var(--cream-muted)] shadow-[inset_2px_2px_0_var(--muted)]" />
           ))}
         </span>
+        <span
+          aria-hidden="true"
+          className="dr-bubble-a absolute -right-[120px] top-[140px] h-[380px] w-[380px] rounded-full bg-[var(--mustard)] md:-right-[60px] md:top-[120px] md:h-[520px] md:w-[520px]"
+        />
         <SiteHeader
           locale={locale}
           base={`/${locale}`}

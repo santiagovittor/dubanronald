@@ -24,7 +24,7 @@ const STREET: Building[] = [
   { height: "h-[86%]", width: "flex-[1.2]", colour: "bg-[var(--rust)]", cols: "grid-cols-3", windows: 18, lit: [2, 10, 16], sign: true },
   { height: "h-[50%]", width: "flex-[0.8]", colour: "bg-[var(--muted)]", cols: "grid-cols-2", windows: 6, lit: [3], wide: true },
   { height: "h-full", width: "flex-[1.4]", colour: "bg-[var(--teal)]", cols: "grid-cols-4", windows: 28, lit: [6, 13, 19, 25], wide: true },
-  { height: "h-[70%]", width: "flex-[1]", colour: "bg-[var(--ink-line)]", cols: "grid-cols-3", windows: 15, lit: [1, 7, 12] },
+  { height: "h-[70%]", width: "flex-[1]", colour: "bg-[var(--orange)]", cols: "grid-cols-3", windows: 15, lit: [1, 7, 12] },
   { height: "h-[44%]", width: "flex-[0.9]", colour: "bg-[var(--rust)]", cols: "grid-cols-2", windows: 6, lit: [2], wide: true },
 ]
 
@@ -66,7 +66,7 @@ export default function RealEstatePage({ locale }: { locale: Locale }) {
       <section className="relative overflow-hidden bg-[var(--ink)] text-[var(--cream)]">
         <div
           aria-hidden="true"
-          className="dr-bubble-a absolute right-[8%] top-[110px] h-[110px] w-[110px] rounded-full bg-[var(--mustard)] md:right-[12%] md:top-[130px] md:h-[170px] md:w-[170px]"
+          className="dr-bubble-b absolute bottom-[300px] right-[8%] h-[90px] w-[90px] rounded-full bg-[var(--mustard)] md:bottom-[420px] md:right-[7%] md:h-[150px] md:w-[150px]"
         />
         <SiteHeader
           locale={locale}
@@ -94,7 +94,7 @@ export default function RealEstatePage({ locale }: { locale: Locale }) {
             <span className="text-[15px] font-medium text-[var(--cream-muted)]">{t.hero.note}</span>
           </div>
 
-          <p className="dr-display mb-4 mt-16 text-right text-lg text-[var(--mustard-soft)] md:mt-20 md:text-[22px]">
+          <p className="dr-display mb-4 mt-14 text-lg text-[var(--mustard-soft)] md:mt-12 md:text-[22px]">
             {t.hero.caption}
           </p>
           <div aria-hidden="true" className="flex h-[240px] items-end gap-2 md:h-[340px] md:gap-3">
