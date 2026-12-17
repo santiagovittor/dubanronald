@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
       // Spanish browsers land on the Spanish home, everyone else on the English one
       {
         source: "/",
-        has: [{ type: "header", key: "accept-language", value: "(?i)^es.*" }],
+        has: [{ type: "header", key: "accept-language", value: "[eE][sS].*" }],
         destination: "/es",
         permanent: false,
       },
