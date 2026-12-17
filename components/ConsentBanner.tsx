@@ -60,15 +60,15 @@ const buttonBase: React.CSSProperties = {
   letterSpacing: "0.06em",
   textTransform: "uppercase",
   cursor: "pointer",
-  borderRadius: "2px",
+  borderRadius: "999px",
   whiteSpace: "nowrap",
 }
 
 const solidButton: React.CSSProperties = {
   ...buttonBase,
-  backgroundColor: "var(--text)",
-  color: "var(--bg)",
-  border: "1px solid var(--text)",
+  backgroundColor: "var(--ink)",
+  color: "var(--cream)",
+  border: "2px solid var(--ink)",
 }
 
 export default function ConsentBanner() {
@@ -110,14 +110,15 @@ export default function ConsentBanner() {
       className="fixed bottom-4 left-4 right-4 z-50 sm:right-auto"
       style={{
         maxWidth: "440px",
-        backgroundColor: "var(--bg)",
-        border: "1px solid var(--border)",
-        boxShadow: "0 12px 40px rgba(0, 0, 0, 0.12)",
+        backgroundColor: "var(--cream)",
+        border: "2px solid var(--ink)",
+        borderRadius: "20px",
+        boxShadow: "6px 6px 0 var(--ink)",
         padding: "1.25rem",
-        color: "var(--text)",
+        color: "var(--ink)",
       }}
     >
-      <p id="consent-title" style={{ fontWeight: 700, fontSize: "0.9375rem" }}>
+      <p id="consent-title" style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1.5rem" }}>
         {t.title}
       </p>
       <p style={{ color: "var(--muted)", fontSize: "0.875rem", marginTop: "0.5rem", lineHeight: "var(--leading-body)" }}>
@@ -156,8 +157,8 @@ export default function ConsentBanner() {
           width: "100%",
           marginTop: "0.5rem",
           backgroundColor: "transparent",
-          color: "var(--text)",
-          border: "1px solid var(--border)",
+          color: "var(--ink)",
+          border: "2px solid var(--ink)",
         }}
       >
         {configuring ? t.save : t.configure}

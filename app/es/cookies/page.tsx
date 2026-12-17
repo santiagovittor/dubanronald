@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Nav from "@/components/Nav"
+import SiteHeader from "@/components/SiteHeader"
 import CookiePolicy from "@/components/CookiePolicy"
 import Footer from "@/components/Footer"
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function CookiesPageEs() {
   return (
     <>
-      <Nav locale="es" enHref="/cookies" esHref="/es/cookies" contactHref="/es#contact" />
+      <SiteHeader locale="es" base="/es" otherLangHref="/cookies" />
       <CookiePolicy locale="es" />
       <Footer locale="es" />
     </>

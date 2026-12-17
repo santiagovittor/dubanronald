@@ -15,7 +15,7 @@ export function makeEventId(): string {
   return `${Date.now()}_${Math.random().toString(16).slice(2)}`
 }
 
-function getCookie(name: string): string | undefined {
+export function getCookie(name: string): string | undefined {
   const match = document.cookie.match(new RegExp(`(^| )${name}=([^;]+)`))
   return match ? decodeURIComponent(match[2]) : undefined
 }
@@ -51,9 +51,9 @@ export function trackCtaClick(location: string) {
   pushEvent({ event: "cta_click", cta_location: location })
 }
 
-export function trackLead(method: string, eventId: string = makeEventId()) {
+// The browser half of a lead. The server sends the Conversions API half with the same event_id.
+export function trackLead(method: string, eventId: string) {
   pushEvent({ event: "generate_lead", lead_method: method, event_id: eventId })
-  sendCapi("Lead", eventId, method)
 }
 
 export function trackContact(method: "email" | "whatsapp") {

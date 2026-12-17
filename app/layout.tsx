@@ -1,52 +1,29 @@
 import "./globals.css"
 import type { Metadata, Viewport } from "next"
 import Script from "next/script"
-import { Inter, Cormorant_Garamond } from "next/font/google"
-import MeshGradient from "@/components/MeshGradient"
+import { Gloock, Work_Sans } from "next/font/google"
 import ConsentBanner from "@/components/ConsentBanner"
 import { consentDefaultScript } from "@/lib/consent"
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0b",
+  themeColor: "#E9B949",
 }
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dubanronald.com"),
-  title: "Duban Ronald | Growth systems for digital acquisition",
-  description:
-    "Digital marketing and growth systems for teams that treat marketing as a continuous system, not isolated campaigns.",
   robots: { index: true, follow: true },
-  openGraph: {
-    title: "Duban Ronald | Growth systems for digital acquisition",
-    description:
-      "Digital acquisition, paid media, and performance infrastructure for teams that treat marketing as a system, not a campaign.",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Duban Ronald | Growth systems for digital acquisition",
-    description:
-      "Digital acquisition, paid media, and performance infrastructure for teams that treat marketing as a system, not a campaign.",
-  },
-  alternates: {
-    languages: {
-      en: "https://dubanronald.com/en",
-      es: "https://dubanronald.com/es",
-      "x-default": "https://dubanronald.com/en",
-    },
-  },
 }
 
-const inter = Inter({
+const gloock = Gloock({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "400",
+  variable: "--font-gloock",
 })
 
-const cormorant = Cormorant_Garamond({
+const workSans = Work_Sans({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-work-sans",
 })
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -58,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: "Duban Ronald",
     url: "https://dubanronald.com",
     email: "hello@dubanronald.com",
-    areaServed: "Worldwide",
+    areaServed: "Europe",
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -69,14 +46,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <html lang="en" className={cormorant.variable}>
-      <body className={inter.className}>
-        <MeshGradient />
-
+    <html lang="es" className={`${gloock.variable} ${workSans.variable}`}>
+      <body>
         {/* Org schema */}
         <script
           type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
 
@@ -99,14 +73,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </noscript>
           </>
         ) : null}
-
-        {/* Typeform popup */}
-        {/* eslint-disable-next-line @next/next/no-css-tags */}
-        <link rel="stylesheet" href="//embed.typeform.com/next/css/popup.css" />
-        <Script
-          src="//embed.typeform.com/next/embed.js"
-          strategy="afterInteractive"
-        />
 
         {children}
         <ConsentBanner />

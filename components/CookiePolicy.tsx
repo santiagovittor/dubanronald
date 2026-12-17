@@ -30,8 +30,6 @@ const content = {
         rows: [{ name: "_fbp, _fbc", provider: "Meta", purpose: "Measures visits and inquiries from Meta ads", duration: "90 days" }],
       },
     ],
-    typeform:
-      "The inquiry form is provided by Typeform and opens only when you click it. Typeform may set its own cookies, covered by its own policy.",
     settings: "Change cookie settings",
   },
   es: {
@@ -59,8 +57,6 @@ const content = {
         rows: [{ name: "_fbp, _fbc", provider: "Meta", purpose: "Mide visitas y consultas que vienen de anuncios de Meta", duration: "90 días" }],
       },
     ],
-    typeform:
-      "El formulario de contacto lo provee Typeform y solo se abre cuando haces clic. Typeform puede usar sus propias cookies, reguladas por su propia política.",
     settings: "Cambiar configuración de cookies",
   },
 }
@@ -72,7 +68,7 @@ function CookieTable({ headers, rows }: { headers: string[]; rows: CookieRow[] }
         <thead>
           <tr>
             {headers.map((h) => (
-              <th key={h} style={{ padding: "0.5rem 0.75rem 0.5rem 0", borderBottom: "1px solid var(--border)", fontWeight: 600 }}>
+              <th key={h} style={{ padding: "0.5rem 0.75rem 0.5rem 0", borderBottom: "1px solid var(--cream-muted)", fontWeight: 600 }}>
                 {h}
               </th>
             ))}
@@ -82,7 +78,7 @@ function CookieTable({ headers, rows }: { headers: string[]; rows: CookieRow[] }
           {rows.map((r) => (
             <tr key={r.name}>
               {[r.name, r.provider, r.purpose, r.duration].map((cell) => (
-                <td key={cell} style={{ padding: "0.5rem 0.75rem 0.5rem 0", borderBottom: "1px solid var(--border)", color: "var(--muted)" }}>
+                <td key={cell} style={{ padding: "0.5rem 0.75rem 0.5rem 0", borderBottom: "1px solid var(--cream-muted)", color: "var(--muted)" }}>
                   {cell}
                 </td>
               ))}
@@ -98,8 +94,8 @@ export default function CookiePolicy({ locale }: CookiePolicyProps) {
   const t = content[locale]
 
   return (
-    <main className="mx-auto max-w-3xl px-6" style={{ paddingTop: "8rem", paddingBottom: "6rem", color: "var(--text)" }}>
-      <h1 style={{ fontSize: "var(--text-display)", fontWeight: 700, lineHeight: "var(--leading-tight)" }}>{t.title}</h1>
+    <main className="mx-auto max-w-3xl px-6" style={{ paddingTop: "3rem", paddingBottom: "6rem", color: "var(--ink)" }}>
+      <h1 className="dr-h2">{t.title}</h1>
       <p style={{ color: "var(--muted)", marginTop: "1.5rem", lineHeight: "var(--leading-body)" }}>{t.intro}</p>
 
       {t.groups.map((g) => (
@@ -110,7 +106,6 @@ export default function CookiePolicy({ locale }: CookiePolicyProps) {
         </section>
       ))}
 
-      <p style={{ color: "var(--muted)", marginTop: "2.5rem", lineHeight: "var(--leading-body)" }}>{t.typeform}</p>
       <div style={{ marginTop: "2rem" }}>
         <CookieSettingsButton label={t.settings} />
       </div>

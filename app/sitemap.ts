@@ -1,12 +1,10 @@
 import type { MetadataRoute } from "next"
+import { languageAlternates } from "@/lib/seo"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://dubanronald.com"
-
+  const languages = { es: languageAlternates.es, en: languageAlternates.en }
   return [
-    { url: `${base}/en`, changeFrequency: "monthly", priority: 1 },
-    { url: `${base}/es`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/real-estate`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/es/real-estate`, changeFrequency: "monthly", priority: 0.8 },
+    { url: languageAlternates.es, changeFrequency: "monthly", priority: 1, alternates: { languages } },
+    { url: languageAlternates.en, changeFrequency: "monthly", priority: 1, alternates: { languages } },
   ]
 }

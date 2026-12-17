@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og"
+import { BRAND } from "@/lib/brand"
 
 export const runtime = "edge"
 export const size = { width: 180, height: 180 }
@@ -10,8 +11,8 @@ export default function AppleIcon() {
       style={{
         width: "100%",
         height: "100%",
-        background: "#0b0b0b",
-        color: "#eaeaea",
+        background: BRAND.mustard,
+        color: BRAND.ink,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",

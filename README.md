@@ -6,11 +6,10 @@ The pitch is simple: ad spend isn't the same as lead generation. Most accounts l
 
 ## What's in the box
 
-- Bilingual routing, English at `/en` and Spanish at `/es`, plus a dedicated `/real-estate` landing page for that vertical
+- Bilingual home: Spanish at `/es`, English at `/en`. `/` sends Spanish browsers to `/es` and everyone else to `/en`
+- Native lead form that writes to a Google Sheet through an Apps Script web app (`/api/lead`), then sends a Meta Conversions API Lead with a hashed phone when the visitor accepted marketing cookies
 - Consent Mode v2 banner; GA4, Meta Pixel and Microsoft Clarity load through GTM only after consent
-- Meta Conversions API through `app/api/meta/capi` for Lead and Contact, deduplicated with the Pixel by event ID
-- GSAP-driven scroll sections and a hand-rolled mesh gradient background instead of a stock hero image
-- Cormorant Garamond for display type against Inter for body copy, on a warm analog palette (cream, deep teal, burnt orange) instead of the default SaaS blue-on-white
+- Copy for both languages lives in `lib/content.ts`
 
 ## Stack
 
@@ -18,8 +17,18 @@ The pitch is simple: ad spend isn't the same as lead generation. Most accounts l
 - React 19
 - TypeScript, strict mode
 - Tailwind CSS v4 (`@import "tailwindcss"` in `globals.css`, no config file)
-- GSAP and Motion for animation
+- Gloock for display type, Work Sans for body copy
 - Deployed on Vercel
+
+## Environment variables
+
+| Name | What it is |
+| --- | --- |
+| `NEXT_PUBLIC_GTM_ID` | Google Tag Manager web container |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel ID, also used by the Conversions API |
+| `META_CAPI_ACCESS_TOKEN` | Conversions API token (sensitive) |
+| `LEADS_WEBHOOK_URL` | Apps Script web app URL that writes to the Leads sheet |
+| `LEADS_WEBHOOK_SECRET` | Shared secret checked by that script (sensitive) |
 
 ## Running it locally
 
@@ -28,11 +37,9 @@ npm install
 npm run dev
 ```
 
-Then open `http://localhost:3000`. It redirects to `/en` by default.
-
 ```bash
 npm run build       # production build
-npm run typecheck   # tsc, no emit
+npx tsc --noEmit    # typecheck
 npm run lint        # eslint
 ```
 
@@ -40,11 +47,14 @@ npm run lint        # eslint
 
 ```
 app/
-  en/                English routes
-  es/                Spanish routes
-  real-estate/       real estate landing page
-  api/meta/capi/     Meta Conversions API endpoint
-components/          Hero, Nav, Footer, Audience, Credibility, CTA, HowItWorks, WhatWeDo...
-lib/                 Meta Pixel helpers
-copy/                homepage copy source, English and Spanish
+  es/, en/           home pages and cookie policy (EN cookies at /cookies)
+  api/lead/          form endpoint: Google Sheet + Conversions API
+  api/meta/capi/     Conversions API for contact clicks
+components/
+  home/              home sections, phone illustration, lead form
+lib/
+  content.ts         all home copy, ES and EN
+  capi.ts            Conversions API helper (server)
+  consent.ts         Consent Mode v2
+  tracking.ts        dataLayer events
 ```
