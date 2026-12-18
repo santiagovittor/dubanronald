@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { Locale } from "@/lib/content"
 import { home } from "@/lib/content"
 import SiteHeader from "@/components/SiteHeader"
@@ -9,6 +10,7 @@ import SectorIcon from "@/components/home/SectorIcon"
 import LeadForm from "@/components/home/LeadForm"
 import MobileCta from "@/components/MobileCta"
 import { SECTOR_ORDER, SECTOR_ROUTES, sectorCommon } from "@/lib/sectors"
+import { SECTOR_PHOTOS } from "@/lib/photos"
 
 const PROBLEM_STYLES = [
   { card: "bg-[var(--teal)] text-[var(--cream)]", num: "text-[var(--mustard)]" },
@@ -101,9 +103,21 @@ export default function HomePage({ locale }: { locale: Locale }) {
                 <a
                   key={item.title}
                   href={SECTOR_ROUTES[SECTOR_ORDER[i]][locale]}
-                  className="dr-sector flex flex-col gap-3.5 rounded-3xl border-2 border-[var(--ink)] bg-[var(--cream)] p-7 text-[var(--ink)] no-underline"
+                  className="dr-sector flex flex-col gap-3.5 rounded-3xl border-2 border-[var(--ink)] bg-[var(--cream)] p-5 text-[var(--ink)] no-underline md:p-6"
                 >
-                  <SectorIcon index={i} />
+                  <span className="relative mb-6 block">
+                    <Image
+                      src={SECTOR_PHOTOS[SECTOR_ORDER[i]].src}
+                      alt=""
+                      placeholder="blur"
+                      sizes="(min-width: 1024px) 280px, (min-width: 640px) 46vw, 82vw"
+                      className="aspect-[4/3] w-full rounded-2xl border-2 border-[var(--ink)] object-cover"
+                      style={{ objectPosition: SECTOR_PHOTOS[SECTOR_ORDER[i]].position }}
+                    />
+                    <span className="absolute -bottom-6 left-4 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[var(--ink)] bg-[var(--mustard)] [&>svg]:h-7 [&>svg]:w-7">
+                      <SectorIcon index={i} />
+                    </span>
+                  </span>
                   <h3 className="dr-display m-0 text-[28px] leading-[1.1]">{item.title}</h3>
                   <p className="m-0 text-base leading-[1.6]">{item.body}</p>
                   <span className="mt-auto pt-2 text-[15px] font-semibold">

@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { Locale } from "@/lib/content"
 import { realEstate, SECTOR_ROUTES } from "@/lib/sectors"
 import SiteHeader from "@/components/SiteHeader"
@@ -7,6 +8,7 @@ import CtaLink from "@/components/home/CtaLink"
 import SectorContact from "@/components/sectors/SectorContact"
 import OtherSectors from "@/components/sectors/OtherSectors"
 import SectorSchema from "@/components/sectors/SectorSchema"
+import { SECTOR_PHOTOS } from "@/lib/photos"
 
 type Building = {
   height: string
@@ -136,9 +138,19 @@ export default function RealEstatePage({ locale }: { locale: Locale }) {
 
       <main>
         <section className="dr-container py-20 md:py-28">
-          <div className="mx-auto max-w-[780px] text-center">
-            <h2 className="dr-h2">{t.split.title}</h2>
-            <p className="mt-6 text-lg leading-[1.6] md:text-[19px]">{t.split.intro}</p>
+          <div className="mx-auto grid max-w-[1040px] items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16">
+            <div>
+              <h2 className="dr-h2">{t.split.title}</h2>
+              <p className="mt-6 text-lg leading-[1.6] md:text-[19px]">{t.split.intro}</p>
+            </div>
+            <Image
+              src={SECTOR_PHOTOS.realEstate.src}
+              alt={SECTOR_PHOTOS.realEstate.alt[locale]}
+              placeholder="blur"
+              sizes="(min-width: 768px) 340px, 80vw"
+              className="mx-auto aspect-[4/5] w-full max-w-[340px] rounded-t-full border-[3px] border-[var(--ink)] object-cover"
+              style={{ objectPosition: SECTOR_PHOTOS.realEstate.position }}
+            />
           </div>
           <div className="relative mx-auto mt-24 max-w-[1040px]">
             <span aria-hidden="true" className="absolute -top-14 inset-x-[8%] h-2 rounded-full bg-[var(--ink)]" />

@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { Locale } from "@/lib/content"
 import { clinics, SECTOR_ROUTES } from "@/lib/sectors"
 import SiteHeader from "@/components/SiteHeader"
@@ -7,6 +8,7 @@ import CtaLink from "@/components/home/CtaLink"
 import SectorContact from "@/components/sectors/SectorContact"
 import OtherSectors from "@/components/sectors/OtherSectors"
 import SectorSchema from "@/components/sectors/SectorSchema"
+import { SECTOR_PHOTOS } from "@/lib/photos"
 
 // b = booked check-up, n = new patient dropping in, e = empty slot
 const DIARY = ["bnebn", "nbbeb", "ebnbe", "bebnb", "nbebn"].map((row) => row.split(""))
@@ -128,6 +130,14 @@ export default function ClinicsPage({ locale }: { locale: Locale }) {
             <p className="mt-6 inline-block rounded-full border-2 border-[var(--ink)] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em]">
               {t.path.label}
             </p>
+            <Image
+              src={SECTOR_PHOTOS.clinics.src}
+              alt={SECTOR_PHOTOS.clinics.alt[locale]}
+              placeholder="blur"
+              sizes="(min-width: 768px) 420px, 90vw"
+              className="mt-10 aspect-[4/3] w-full max-w-[420px] rounded-3xl border-2 border-[var(--ink)] object-cover shadow-[10px_10px_0_var(--teal)]"
+              style={{ objectPosition: SECTOR_PHOTOS.clinics.position }}
+            />
           </div>
           <ol className="m-0 list-none p-0">
             {t.path.steps.map((step, i) => (

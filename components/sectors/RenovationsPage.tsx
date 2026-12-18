@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { Locale } from "@/lib/content"
 import { renovations, SECTOR_ROUTES } from "@/lib/sectors"
 import SiteHeader from "@/components/SiteHeader"
@@ -7,6 +8,7 @@ import CtaLink from "@/components/home/CtaLink"
 import SectorContact from "@/components/sectors/SectorContact"
 import OtherSectors from "@/components/sectors/OtherSectors"
 import SectorSchema from "@/components/sectors/SectorSchema"
+import { RENOVATIONS_BAND } from "@/lib/photos"
 
 const TILE_COUNT = 36
 
@@ -122,7 +124,15 @@ export default function RenovationsPage({ locale }: { locale: Locale }) {
             <h2 className="dr-h2">{t.filters.title}</h2>
             <p className="m-0 text-lg leading-[1.6] md:text-[19px]">{t.filters.intro}</p>
           </div>
-          <div aria-hidden="true" className="dr-tape mt-14 h-14 rounded-md border-2 border-[var(--ink)] md:h-[72px]" />
+          <Image
+            src={RENOVATIONS_BAND.src}
+            alt={RENOVATIONS_BAND.alt[locale]}
+            placeholder="blur"
+            sizes="(min-width: 1280px) 1200px, 94vw"
+            className="mt-14 aspect-[4/3] w-full rounded-t-3xl border-2 border-b-0 border-[var(--ink)] object-cover sm:aspect-[21/9]"
+            style={{ objectPosition: "62% 40%" }}
+          />
+          <div aria-hidden="true" className="dr-tape h-14 rounded-b-md border-2 border-[var(--ink)] md:h-[72px]" />
           <div className="dr-snap grid gap-x-8 lg:grid-cols-4">
             {t.filters.items.map((item) => (
               <div key={item.title} className="group flex flex-col">
