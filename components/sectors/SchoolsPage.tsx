@@ -1,4 +1,3 @@
-import Image from "next/image"
 import type { Locale } from "@/lib/content"
 import { schools, SECTOR_ROUTES } from "@/lib/sectors"
 import SiteHeader from "@/components/SiteHeader"
@@ -8,7 +7,6 @@ import CtaLink from "@/components/home/CtaLink"
 import SectorContact from "@/components/sectors/SectorContact"
 import OtherSectors from "@/components/sectors/OtherSectors"
 import SectorSchema from "@/components/sectors/SectorSchema"
-import { SECTOR_PHOTOS } from "@/lib/photos"
 
 // Month index → sticker on the example calendar
 const STICKERS: Record<number, { kind: "enrol" | "exams"; tilt: string }> = {
@@ -178,19 +176,7 @@ export default function SchoolsPage({ locale }: { locale: Locale }) {
         </section>
 
         <section className="dr-container py-20 md:py-28">
-          <div className="grid items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16">
-            <h2 className="dr-h2 max-w-[780px]">{t.plan.title}</h2>
-            <figure className="m-0 mx-auto w-full max-w-[360px] -rotate-2 border-2 border-[var(--ink)] bg-[var(--white)] p-3 pb-10 shadow-[8px_8px_0_var(--ink)]">
-              <Image
-                src={SECTOR_PHOTOS.schools.src}
-                alt={SECTOR_PHOTOS.schools.alt[locale]}
-                placeholder="blur"
-                sizes="(min-width: 768px) 340px, 80vw"
-                className="aspect-[4/3] w-full object-cover"
-                style={{ objectPosition: SECTOR_PHOTOS.schools.position }}
-              />
-            </figure>
-          </div>
+          <h2 className="dr-h2 max-w-[780px]">{t.plan.title}</h2>
           <ol className="m-0 mt-14 grid list-none gap-10 p-0 md:grid-cols-[3fr_4fr_3fr] md:gap-0">
             {t.plan.phases.map((phase, i) => (
               <li key={phase.title} className="group">
