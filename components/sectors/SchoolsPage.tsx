@@ -148,7 +148,7 @@ export default function SchoolsPage({ locale }: { locale: Locale }) {
                         key={row.name}
                         className="border-b border-[var(--cream-muted)] transition-colors duration-200 last:border-b-0 hover:bg-[var(--mustard-soft)]"
                       >
-                        <th scope="row" className="px-2.5 py-4 text-[15px] font-semibold sm:px-4 sm:text-[17px] md:px-6">
+                        <th scope="row" className="whitespace-nowrap px-2.5 py-4 text-[15px] font-semibold sm:px-4 sm:text-[17px] md:px-6">
                           {row.name}
                         </th>
                         {row.marks.map((mark, i) => (
