@@ -39,7 +39,7 @@ export default function Phone({ offHook = false }: { offHook?: boolean }) {
           strokeWidth="3"
         />
       </g>
-      <g className={offHook ? undefined : "dr-handset"} transform={offHook ? "translate(-150 140) rotate(-18 120 60)" : undefined}>
+      <g className={offHook ? undefined : "dr-handset"} transform={offHook ? "translate(-6 146) rotate(184 120 57)" : undefined}>
         <path d="M34 68 C34 30 206 30 206 68 L192 84 C178 66 62 66 48 84 Z" fill="var(--ink)" />
       </g>
     </svg>

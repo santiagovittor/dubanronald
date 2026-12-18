@@ -66,7 +66,7 @@ export default function RealEstatePage({ locale }: { locale: Locale }) {
       <section className="relative overflow-hidden bg-[var(--ink)] text-[var(--cream)]">
         <div
           aria-hidden="true"
-          className="dr-bubble-b absolute bottom-[300px] right-[8%] h-[90px] w-[90px] rounded-full bg-[var(--mustard)] md:bottom-[420px] md:right-[7%] md:h-[150px] md:w-[150px]"
+          className="dr-bubble-b absolute bottom-[250px] right-[4%] h-[72px] w-[72px] rounded-full bg-[var(--mustard)] md:bottom-[420px] md:right-[7%] md:h-[150px] md:w-[150px]"
         />
         <SiteHeader
           locale={locale}
@@ -94,7 +94,7 @@ export default function RealEstatePage({ locale }: { locale: Locale }) {
             <span className="text-[15px] font-medium text-[var(--cream-muted)]">{t.hero.note}</span>
           </div>
 
-          <p className="dr-display mb-4 mt-14 text-lg text-[var(--mustard-soft)] md:mt-12 md:text-[22px]">
+          <p className="dr-display mb-4 mt-14 max-w-[72%] text-lg text-[var(--mustard-soft)] md:mt-12 md:max-w-none md:text-[22px]">
             {t.hero.caption}
           </p>
           <div aria-hidden="true" className="flex h-[240px] items-end gap-2 md:h-[340px] md:gap-3">

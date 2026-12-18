@@ -143,7 +143,7 @@ export default function RenovationsPage({ locale }: { locale: Locale }) {
               <h2 className="dr-h2 text-[var(--mustard)]">{t.photos.title}</h2>
               <p className="mt-6 max-w-[520px] text-lg leading-[1.6] md:text-[19px]">{t.photos.body}</p>
             </div>
-            <div aria-hidden="true" className="relative mx-auto h-[300px] w-full max-w-[640px] sm:h-[360px] md:h-[400px]">
+            <div aria-hidden="true" className="relative mx-auto h-[230px] w-full max-w-[640px] sm:h-[360px] md:h-[400px]">
               {POLAROIDS.map((p, stage) => (
                 <figure
                   key={t.photos.captions[stage]}

@@ -95,7 +95,7 @@ export default function SchoolsPage({ locale }: { locale: Locale }) {
                     </span>
                     {sticker ? (
                       <span
-                        className={`dr-pop absolute inset-x-1 bottom-1.5 rounded-full border-2 border-[var(--ink)] py-1 text-center text-[9px] font-bold uppercase tracking-[0.04em] md:text-[11px] ${
+                        className={`dr-pop absolute inset-x-1 bottom-1.5 rounded-full border-2 border-[var(--ink)] py-1 text-center text-[8px] font-bold uppercase sm:text-[10px] md:text-[11px] md:tracking-[0.04em] ${
                           sticker.tilt
                         } ${
                           sticker.kind === "enrol"
@@ -124,16 +124,16 @@ export default function SchoolsPage({ locale }: { locale: Locale }) {
               <p className="mt-6 text-lg leading-[1.6] md:text-[19px]">{t.register.intro}</p>
               <p className="mt-6 text-lg leading-[1.6] text-[var(--cream-muted)] md:text-[19px]">{t.register.outro}</p>
             </div>
-            <figure className="m-0">
+            <figure className="m-0 min-w-0">
               <div className="overflow-x-auto rounded-2xl border-2 border-[var(--cream)] bg-[var(--white)] text-[var(--ink)] shadow-[10px_10px_0_var(--orange)]">
-                <table className="w-full min-w-[440px] border-collapse text-left">
+                <table className="w-full border-collapse text-left">
                   <thead>
                     <tr className="border-b-2 border-[var(--ink)] bg-[var(--mustard-soft)]">
                       {t.register.cols.map((col, i) => (
                         <th
                           key={col}
                           scope="col"
-                          className={`px-4 py-4 text-xs font-semibold uppercase tracking-[0.1em] md:px-6 ${
+                          className={`px-2.5 py-4 text-[10px] font-semibold uppercase tracking-[0.08em] sm:px-4 sm:text-xs md:px-6 ${
                             i === 0 ? "" : "text-center"
                           }`}
                         >
@@ -148,13 +148,13 @@ export default function SchoolsPage({ locale }: { locale: Locale }) {
                         key={row.name}
                         className="border-b border-[var(--cream-muted)] transition-colors duration-200 last:border-b-0 hover:bg-[var(--mustard-soft)]"
                       >
-                        <th scope="row" className="px-4 py-4 text-[17px] font-semibold md:px-6">
+                        <th scope="row" className="px-2.5 py-4 text-[15px] font-semibold sm:px-4 sm:text-[17px] md:px-6">
                           {row.name}
                         </th>
                         {row.marks.map((mark, i) => (
                           <td
                             key={i}
-                            className={`dr-display px-4 py-4 text-center text-[30px] leading-none md:px-6 ${
+                            className={`dr-display px-2 py-4 text-center text-[26px] leading-none sm:px-4 sm:text-[30px] md:px-6 ${
                               mark ? "text-[var(--teal)]" : "text-[var(--cream-muted)]"
                             }`}
                           >

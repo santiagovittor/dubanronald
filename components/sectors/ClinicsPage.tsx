@@ -24,7 +24,7 @@ export default function ClinicsPage({ locale }: { locale: Locale }) {
         />
         <div
           aria-hidden="true"
-          className="dr-bubble-b absolute -left-[60px] top-[38%] h-[120px] w-[120px] rounded-full bg-[var(--orange)] md:h-[160px] md:w-[160px]"
+          className="dr-bubble-b absolute -left-[60px] top-[38%] hidden h-[160px] w-[160px] rounded-full bg-[var(--orange)] md:block"
         />
         <SiteHeader
           locale={locale}
