@@ -44,7 +44,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         />
         <div
           aria-hidden="true"
-          className="dr-bubble-b absolute -bottom-[200px] right-[10%] h-[260px] w-[260px] rounded-full bg-[var(--teal)] md:right-[220px] md:h-[360px] md:w-[360px]"
+          className="dr-bubble-b absolute -bottom-[200px] right-[10%] h-[260px] w-[260px] rounded-full bg-[var(--teal)] md:-right-[40px] md:h-[360px] md:w-[360px] lg:right-[220px]"
         />
         <SiteHeader locale={locale} />
         <div className="dr-container relative grid items-center gap-2 pb-20 pt-2 md:grid-cols-2 md:gap-10 md:pb-28 md:pt-12">
