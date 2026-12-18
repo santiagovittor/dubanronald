@@ -50,9 +50,9 @@ export const clinics: Record<Locale, ClinicsContent> = {
     hero: {
       tag: "Clínicas dentales, de estética y fisioterapia",
       h1: "Primeras visitas que sí llegan a la cita.",
-      sub: "Una consulta no es un paciente. Montamos los anuncios, la página de cada tratamiento y el aviso para que recepción llame en minutos, y contamos lo que de verdad importa: cuántas personas acaban entrando por la puerta.",
+      sub: "Una consulta no es un paciente. Llevamos los anuncios, la página y el aviso a recepción, y contamos quién acaba entrando por la puerta.",
       cta: "Pide tu diagnóstico gratis",
-      note: "Vídeo con lo que vemos, en dos días.",
+      note: "Diagnóstico en vídeo, en dos días.",
     },
     agenda: {
       label: "Semana de ejemplo",
@@ -129,9 +129,9 @@ export const clinics: Record<Locale, ClinicsContent> = {
     hero: {
       tag: "Dental, aesthetic and physio clinics",
       h1: "New patients who actually turn up.",
-      sub: "An enquiry isn’t a patient. We run the ads, build a page for each treatment and set up the alert so your front desk calls within minutes. Then we count what matters: how many people walk through the door.",
+      sub: "An enquiry isn’t a patient. We run the ads, the page and the alert to your front desk, and count who actually walks in.",
       cta: "Get your free audit",
-      note: "A video of what we find, within two days.",
+      note: "A video audit within two days.",
     },
     agenda: {
       label: "Example week",
@@ -227,9 +227,9 @@ export const renovations: Record<Locale, RenovationsContent> = {
     hero: {
       tag: "Reformas, placas solares, aerotermia y climatización",
       h1: "Presupuestos para gente que quiere hacer la obra.",
-      sub: "Cada visita para medir te cuesta una mañana. Por eso filtramos antes del formulario: zona, tipo de obra y cuándo quieren empezar. Lo que te llega al móvil ya trae esa información.",
+      sub: "Cada visita para medir te cuesta una mañana. Filtramos por zona, obra y plazo antes de que te llegue nada.",
       cta: "Pide tu diagnóstico gratis",
-      note: "Vídeo con lo que vemos, en dos días.",
+      note: "Diagnóstico en vídeo, en dos días.",
     },
     ticket: {
       title: "Peticiones de esta semana",
@@ -285,9 +285,9 @@ export const renovations: Record<Locale, RenovationsContent> = {
     hero: {
       tag: "Renovations, solar panels, heat pumps and air con",
       h1: "Quote requests from people who want the work done.",
-      sub: "Every site visit costs you a morning. So we filter before the form: area, type of job and when they want to start. Whatever reaches your phone already has that on it.",
+      sub: "Every site visit costs you a morning. We filter by area, job and timing before anything reaches you.",
       cta: "Get your free audit",
-      note: "A video of what we find, within two days.",
+      note: "A video audit within two days.",
     },
     ticket: {
       title: "This week’s quote requests",
@@ -358,9 +358,9 @@ export const realEstate: Record<Locale, RealEstateContent> = {
     hero: {
       tag: "Agencias inmobiliarias",
       h1: "El piso lo anuncia el portal. Al propietario lo buscamos nosotros.",
-      sub: "Sin producto no hay ventas, y los portales están pensados para quien compra, no para quien vende. Montamos campañas para que los propietarios de tu zona te pidan una valoración antes de llamar a otra agencia.",
+      sub: "Los portales piensan en quien compra. Nosotros hacemos que los propietarios de tu zona te pidan una valoración.",
       cta: "Pide tu diagnóstico gratis",
-      note: "Vídeo con lo que vemos, en dos días.",
+      note: "Diagnóstico en vídeo, en dos días.",
       caption: "Alguien en esta calle está pensando en vender.",
       sign: "SE VENDE",
     },
@@ -406,9 +406,9 @@ export const realEstate: Record<Locale, RealEstateContent> = {
     hero: {
       tag: "Estate and letting agents",
       h1: "Portals list the homes. We find the people selling them.",
-      sub: "No stock, no sales, and property portals are built for buyers, not sellers. We run campaigns so homeowners in your area ask you for a valuation before they ring another agent.",
+      sub: "Portals are built for buyers. We get homeowners in your area asking you for a valuation.",
       cta: "Get your free audit",
-      note: "A video of what we find, within two days.",
+      note: "A video audit within two days.",
       caption: "Someone on this street is thinking of selling.",
       sign: "FOR SALE",
     },
@@ -475,9 +475,9 @@ export const schools: Record<Locale, SchoolsContent> = {
     hero: {
       tag: "Idiomas, oposiciones, refuerzo y formación",
       h1: "La clase llena antes de que empiece el curso.",
-      sub: "Una academia no vende igual todo el año. Preparamos las campañas antes de cada matrícula, llevamos a la gente a una clase de prueba o a una llamada con el centro, y te decimos cuántos acaban matriculándose.",
+      sub: "Preparamos las campañas antes de cada matrícula y te decimos cuántos acaban matriculándose.",
       cta: "Pide tu diagnóstico gratis",
-      note: "Vídeo con lo que vemos, en dos días.",
+      note: "Diagnóstico en vídeo, en dos días.",
     },
     calendar: {
       label: "Calendario de ejemplo",
@@ -524,9 +524,9 @@ export const schools: Record<Locale, SchoolsContent> = {
     hero: {
       tag: "Language schools, exam prep, tutoring and training",
       h1: "A full class before term starts.",
-      sub: "Schools don’t sell evenly through the year. We get campaigns ready before each enrolment period, send people to a trial lesson or a call with your team, and tell you how many end up enrolling.",
+      sub: "We get campaigns ready before each enrolment and tell you how many actually enrol.",
       cta: "Get your free audit",
-      note: "A video of what we find, within two days.",
+      note: "A video audit within two days.",
     },
     calendar: {
       label: "Example calendar",

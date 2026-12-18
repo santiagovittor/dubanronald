@@ -17,7 +17,7 @@
   /* type */
   --font-display: var(--font-gloock), Georgia, serif;
   --font-body: var(--font-work-sans), system-ui, sans-serif;
-  --text-hero: clamp(3.25rem, 8vw, 7rem);
+  --text-hero: clamp(3.6rem, 8vw, 7rem);
   --text-h2: clamp(2.25rem, 5vw, 3.75rem);
   --leading-tight: 0.98;
   --leading-body: 1.6;
@@ -63,31 +63,91 @@ body::after {
   outline-offset: 3px;
 }
 
-.dr-container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-}
-
-@media (min-width: 768px) {
+/* Base building blocks live in a layer so Tailwind utilities (mt-*, mb-*, px-*) can override them.
+   Unlayered rules beat utilities, which is what was eating the spacing under headings. */
+@layer components {
   .dr-container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .dr-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .dr-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  .dr-h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h2);
+    line-height: 1.04;
+    margin: 0;
+    text-wrap: balance;
   }
 }
 
-.dr-display {
-  font-family: var(--font-display);
-  font-weight: 400;
+/* Mobile and tablet: card rows become a swipeable strip that peeks the next card */
+@media (max-width: 1023px) {
+  .dr-snap {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    padding: 4px 1.5rem 18px;
+    scroll-padding-left: 1.5rem;
+    scrollbar-width: none;
+  }
+
+  .dr-snap::-webkit-scrollbar { display: none; }
+
+  .dr-snap > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
 }
 
-.dr-h2 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--text-h2);
-  line-height: 1.04;
-  margin: 0;
+@media (min-width: 640px) and (max-width: 1023px) {
+  .dr-snap > * { flex-basis: 46%; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .dr-snap {
+    margin-left: -2rem;
+    margin-right: -2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    scroll-padding-left: 2rem;
+  }
+}
+
+/* Sticky call to action on phones */
+.dr-mobile-cta {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease;
+}
+
+.dr-mobile-cta[data-show="false"] {
+  transform: translateY(140%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Monday update drawn as a chat */
+.dr-chat {
+  position: relative;
+  border-radius: 18px 18px 18px 4px;
 }
 
 /* Hero bubbles */
@@ -250,10 +310,12 @@ body::after {
   box-shadow: 14px 14px 0 var(--orange);
 }
 
-.dr-promise {
-  border-top: 2px solid var(--ink-line);
-  padding-top: 1rem;
-  transition: border-color 0.25s ease;
+@layer components {
+  .dr-promise {
+    border-top: 2px solid var(--ink-line);
+    padding-top: 1rem;
+    transition: border-color 0.25s ease;
+  }
 }
 
 .dr-promise:hover { border-color: var(--mustard); }
@@ -432,7 +494,20 @@ body::after {
   .dr-sector,
   .dr-plus,
   .dr-polaroid,
-  .dr-sign {
+  .dr-sign,
+  .dr-mobile-cta {
     transition: none !important;
+  }
+}
+
+/* Touch screens keep hover states stuck after a tap: no tilting cards inside a swipe strip */
+@media (hover: none) {
+  .dr-card:hover,
+  .dr-card:nth-child(2):hover,
+  .dr-polaroid:hover {
+    transform: none;
+    rotate: none;
+    translate: none;
+    scale: none;
   }
 }

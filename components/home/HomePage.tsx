@@ -7,6 +7,7 @@ import CtaLink from "@/components/home/CtaLink"
 import Phone from "@/components/home/Phone"
 import SectorIcon from "@/components/home/SectorIcon"
 import LeadForm from "@/components/home/LeadForm"
+import MobileCta from "@/components/MobileCta"
 import { SECTOR_ORDER, SECTOR_ROUTES, sectorCommon } from "@/lib/sectors"
 
 const PROBLEM_STYLES = [
@@ -46,28 +47,28 @@ export default function HomePage({ locale }: { locale: Locale }) {
           className="dr-bubble-b absolute -bottom-[200px] right-[10%] h-[260px] w-[260px] rounded-full bg-[var(--teal)] md:right-[220px] md:h-[360px] md:w-[360px]"
         />
         <SiteHeader locale={locale} />
-        <div className="dr-container relative grid items-center gap-10 pb-24 pt-6 md:grid-cols-2 md:pb-28 md:pt-12">
-          <div>
+        <div className="dr-container relative grid items-center gap-2 pb-20 pt-2 md:grid-cols-2 md:gap-10 md:pb-28 md:pt-12">
+          <div className="order-2 md:order-1">
             <p className="mb-6 inline-block bg-[var(--ink)] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--mustard)] md:text-[13px]">
               {t.hero.tag}
             </p>
             <h1 className="dr-display m-0 text-[length:var(--text-hero)] leading-[var(--leading-tight)]">
               {t.hero.h1}
             </h1>
-            <p className="mt-7 max-w-[540px] text-lg leading-[1.55] md:text-[21px]">{t.hero.sub}</p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <p className="mt-6 max-w-[460px] text-xl leading-[1.45] md:mt-7 md:text-[23px]">{t.hero.sub}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 md:mt-9">
               <CtaLink
                 href="#contacto"
                 location="hero"
-                className="dr-btn bg-[var(--teal)] px-7 py-[18px] text-[17px] text-[var(--cream)]"
+                className="dr-btn w-full bg-[var(--teal)] px-7 py-[18px] text-[17px] text-[var(--cream)] sm:w-auto"
               >
                 {t.hero.cta}
               </CtaLink>
-              <span className="text-[15px] font-medium">{t.hero.note}</span>
+              <span className="w-full text-center text-[15px] font-medium sm:w-auto sm:text-left">{t.hero.note}</span>
             </div>
           </div>
-          <div className="flex justify-center">
-            <div className="dr-phone flex aspect-square w-[min(420px,78vw)] items-center justify-center rounded-full bg-[var(--cream)]">
+          <div className="order-1 flex justify-end md:order-2 md:justify-center">
+            <div className="dr-phone flex aspect-square w-[min(200px,50vw)] items-center justify-center rounded-full bg-[var(--cream)] p-5 md:w-[min(420px,78vw)] md:p-0">
               <Phone />
             </div>
           </div>
@@ -77,10 +78,10 @@ export default function HomePage({ locale }: { locale: Locale }) {
 
       <main>
         <section id="como" className="dr-container scroll-mt-6 py-20 md:py-24">
-          <h2 className="dr-h2 mb-12 max-w-[860px]">{t.problems.title}</h2>
-          <div className="grid gap-6 md:grid-cols-3">
+          <h2 className="dr-h2 mb-10 max-w-[860px] md:mb-14">{t.problems.title}</h2>
+          <div className="dr-snap grid gap-6 lg:grid-cols-3">
             {t.problems.items.map((item, i) => (
-              <div key={item.title} className={`dr-card rounded-3xl p-9 ${PROBLEM_STYLES[i].card}`}>
+              <div key={item.title} className={`dr-card rounded-3xl p-7 md:p-9 ${PROBLEM_STYLES[i].card}`}>
                 <p className={`dr-display m-0 text-[64px] leading-none ${PROBLEM_STYLES[i].num}`}>
                   <span className="dr-num">{i + 1}</span>
                 </p>
@@ -94,8 +95,8 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <section id="para-quien" className="scroll-mt-6 bg-[var(--mustard-soft)]">
           <div className="dr-container py-20 md:py-24">
             <h2 className="dr-h2 max-w-[900px]">{t.sectors.title}</h2>
-            <p className="mb-10 mt-5 max-w-[720px] text-lg leading-[1.6] md:text-[19px]">{t.sectors.intro}</p>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <p className="mb-10 mt-5 max-w-[620px] text-lg leading-[1.6] md:mb-12 md:text-[19px]">{t.sectors.intro}</p>
+            <div className="dr-snap grid gap-5 lg:grid-cols-4">
               {t.sectors.items.map((item, i) => (
                 <a
                   key={item.title}
@@ -125,32 +126,51 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <h2 className="dr-h2">{t.update.title}</h2>
             <p className="mt-6 text-lg leading-[1.6] md:text-[19px]">{t.update.body}</p>
           </div>
-          <figure className="dr-note m-0 rounded-3xl border-2 border-[var(--ink)] bg-[var(--white)] p-8">
-            <figcaption className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-              {t.update.label}
+          <figure className="dr-note m-0 overflow-hidden rounded-3xl border-2 border-[var(--ink)] bg-[var(--cream)]">
+            <figcaption className="flex items-center gap-3.5 bg-[var(--teal)] px-5 py-4 text-[var(--cream)]">
+              <span
+                aria-hidden="true"
+                className="dr-display flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--mustard)] text-lg text-[var(--ink)]"
+              >
+                DR
+              </span>
+              <span className="min-w-0">
+                <span className="block font-semibold">Duban Ronald</span>
+                <span className="block text-[13px] leading-snug text-[var(--cream-muted)]">{t.update.label}</span>
+              </span>
             </figcaption>
-            <p className="mb-3.5 mt-0 text-lg font-semibold">{t.update.greeting}</p>
-            {t.update.lines.map((line) => (
-              <p key={line} className="mb-2.5 mt-0 text-[17px] leading-normal">
-                {line}
+            <div className="flex flex-col items-start gap-2.5 p-4 md:p-6">
+              {[t.update.greeting, ...t.update.lines].map((line, i) => (
+                <p
+                  key={line}
+                  className={`dr-chat m-0 max-w-[90%] bg-[var(--white)] px-4 py-3 text-[16px] leading-snug shadow-[0_1px_0_var(--cream-muted)] ${
+                    i === 0 ? "font-semibold" : ""
+                  }`}
+                >
+                  {line}
+                  <span className="ml-2 align-bottom text-[11px] text-[var(--muted)]">09:0{i}</span>
+                </p>
+              ))}
+              <p className="dr-chat m-0 max-w-[90%] bg-[var(--mustard-soft)] px-4 py-3 text-[16px] leading-snug">
+                {t.update.last}
+                <span className="ml-2 align-bottom text-[11px] text-[var(--muted)]">09:0{t.update.lines.length + 1}</span>
               </p>
-            ))}
-            <p className="mb-0 mt-2 rounded-xl bg-[var(--mustard-soft)] px-3.5 py-3 text-[17px] leading-normal">
-              {t.update.last}
-            </p>
+            </div>
           </figure>
         </section>
 
         <section className="bg-[var(--ink)] text-[var(--cream)]">
           <div className="dr-container py-20 md:py-24">
-            <h2 className="dr-h2 mb-10 text-[var(--mustard)]">{t.promises.title}</h2>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <h2 className="dr-h2 mb-10 text-[var(--mustard)] md:mb-14">{t.promises.title}</h2>
+            <div className="dr-snap grid gap-8 lg:grid-cols-4">
               {t.promises.items.map((item) => (
-                <p key={item.title} className="dr-promise m-0 text-[17px] leading-[1.6]">
-                  <strong className="text-[21px]">{item.title}</strong>
-                  <br />
-                  {item.body}
-                </p>
+                <div
+                  key={item.title}
+                  className="dr-promise rounded-2xl bg-[var(--ink-line)] p-6 lg:rounded-none lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-5"
+                >
+                  <h3 className="m-0 text-[21px] font-semibold leading-[1.3]">{item.title}</h3>
+                  <p className="mb-0 mt-2.5 text-[17px] leading-[1.6] text-[var(--cream-muted)]">{item.body}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -186,6 +206,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       </main>
 
       <Footer locale={locale} />
+      <MobileCta label={t.hero.cta} />
     </>
   )
 }

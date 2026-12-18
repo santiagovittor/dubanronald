@@ -56,54 +56,54 @@ export const home: Record<Locale, HomeContent> = {
     hero: {
       tag: "Para negocios que trabajan con cita previa",
       h1: "Hacemos que suene el teléfono.",
-      sub: "Llevamos tus anuncios de Meta y Google, y también lo que pasa cuando alguien hace clic: la página a la que llega, el formulario que rellena y el aviso para que le llames antes de que se enfríe.",
+      sub: "Anuncios en Meta y Google, y todo lo que pasa después del clic.",
       cta: "Pide tu diagnóstico gratis",
-      note: "En dos días te mandamos un vídeo con lo que hemos visto.",
+      note: "Diagnóstico en vídeo, en dos días.",
     },
     problems: {
       title: "Lo que solemos encontrar cuando una cuenta no funciona",
       items: [
         {
           title: "La web no dice lo mismo que el anuncio",
-          body: "El anuncio habla de una oferta concreta y el clic lleva a la portada, con el menú y la lista de servicios de siempre. Quien llega no encuentra lo que vio y se va, pero el clic ya está cobrado.",
+          body: "El anuncio promete una oferta y el clic lleva a la portada. Quien llega no la encuentra y se va.",
         },
         {
           title: "Las consultas se contestan tarde",
-          body: "Entra una consulta el martes a las seis de la tarde y alguien la ve el jueves por la mañana, cuando esa persona ya ha pedido presupuesto en otros dos sitios.",
+          body: "Llega el martes a las seis y alguien la ve el jueves. Para entonces ya ha pedido presupuesto en otro sitio.",
         },
         {
           title: "Nadie sabe qué anuncio trae los clientes",
-          body: "Si solo miras clics y visitas, es fácil apagar la campaña que más llamadas traía. Por eso medimos hasta la consulta y, cuando el negocio nos deja, hasta la venta.",
+          body: "Mirando solo clics es fácil apagar la campaña que más llamadas traía. Medimos hasta la consulta.",
         },
       ],
     },
     sectors: {
       title: "Trabajamos con negocios que venden en una visita o una llamada",
       intro:
-        "Si tu cliente pide cita, presupuesto o una clase de prueba antes de comprar, esto va contigo. Nos centramos en cuatro sectores:",
+        "Si tu cliente pide cita, presupuesto o una clase de prueba antes de comprar, es para ti.",
       items: [
         {
           title: "Clínicas",
-          body: "Primeras visitas para tratamientos de estética y dentales, con un seguimiento pensado para que el paciente no se enfríe entre la consulta y la cita.",
+          body: "Primeras visitas de estética y dental, con seguimiento hasta la cita.",
         },
         {
           title: "Reformas e instaladores",
-          body: "Peticiones de presupuesto para cocinas, baños, placas solares o aerotermia, filtradas por zona para que no acabes viendo obras a 80 km.",
+          body: "Presupuestos de cocinas, baños, placas o aerotermia, filtrados por zona.",
         },
         {
           title: "Inmobiliarias",
-          body: "Propietarios que quieren vender y compradores que piden visita. Medimos cada cosa por separado para que sepas cuánto te cuesta cada una.",
+          body: "Propietarios que venden y compradores que piden visita, medidos por separado.",
         },
         {
           title: "Academias",
-          body: "Matrículas para cursos, oposiciones o idiomas, empezando por una clase de prueba o una llamada con el centro.",
+          body: "Matrículas para cursos, oposiciones o idiomas, desde una clase de prueba.",
         },
       ],
       note: "¿Tu negocio no está en la lista? Si vendes con cita previa, escríbenos igual.",
     },
     update: {
       title: "Todos los lunes te escribimos",
-      body: "Un mensaje corto por WhatsApp o email con cómo ha ido la semana y qué necesitamos de ti. Si algo se rompe un miércoles, te avisamos ese mismo miércoles.",
+      body: "Un mensaje corto con cómo fue la semana y qué necesitamos de ti. Si algo se rompe un miércoles, te enteras ese miércoles.",
       label: "Así es un lunes normal (ejemplo con datos inventados)",
       greeting: "Hola Marta, te cuento cómo ha ido la semana.",
       lines: [
@@ -118,12 +118,12 @@ export const home: Record<Locale, HomeContent> = {
       items: [
         {
           title: "Todo queda a tu nombre.",
-          body: "Las cuentas de anuncios, el píxel y Analytics se crean a tu nombre, así que si un día dejamos de trabajar juntos te lo quedas todo.",
+          body: "Cuentas, píxel y Analytics son tuyos. Si un día lo dejamos, te lo quedas todo.",
         },
         { title: "Sin permanencia.", body: "Pagas mes a mes y lo puedes dejar cuando quieras." },
         {
           title: "Las malas noticias te las damos nosotros.",
-          body: "Si un mes va peor o algo deja de funcionar, te enteras por nosotros antes de verlo en los números.",
+          body: "Si algo va mal, te lo contamos antes de que lo veas en los números.",
         },
         {
           title: "Hablas siempre con la misma persona.",
@@ -162,7 +162,7 @@ export const home: Record<Locale, HomeContent> = {
     },
     form: {
       title: "Háblanos de tu negocio",
-      body: "Le echamos un vistazo a tus anuncios, a tu web y a cómo estás midiendo, y en dos días te mandamos un vídeo explicando lo que cambiaríamos. Es gratis y no te compromete a nada.",
+      body: "Miramos tus anuncios, tu web y cómo mides, y en dos días te mandamos un vídeo con lo que cambiaríamos. Gratis y sin compromiso.",
       note: "Lo lee y lo contesta alguien del equipo.",
       labels: {
         name: "Nombre",
@@ -201,54 +201,54 @@ export const home: Record<Locale, HomeContent> = {
     hero: {
       tag: "For businesses that run on appointments",
       h1: "We make the phone ring.",
-      sub: "We run your Meta and Google ads, and we also handle what happens after the click: the page people land on, the form they fill in and the alert that tells you to call them while they’re still interested.",
+      sub: "Meta and Google ads, plus everything that happens after the click.",
       cta: "Get your free audit",
-      note: "Within two days you’ll get a short video of what we found.",
+      note: "A video audit within two days.",
     },
     problems: {
       title: "What we usually find when an account isn’t working",
       items: [
         {
           title: "The page doesn’t match the ad",
-          body: "The ad mentions a specific offer, and the click lands on your homepage with the usual menu and list of services. People can’t find what they saw, so they leave, and you’ve already paid for that click.",
+          body: "The ad promises an offer and the click lands on your homepage. People can’t find it, so they leave.",
         },
         {
           title: "Enquiries get answered late",
-          body: "Someone fills in your form at six on a Tuesday evening and nobody sees it until Thursday morning. By then they’ve asked two other companies for a quote.",
+          body: "It arrives at six on Tuesday and someone sees it on Thursday. By then they’ve asked somebody else.",
         },
         {
           title: "Nobody knows which ad brings in customers",
-          body: "If you only look at clicks and visits, it’s easy to switch off the campaign that was bringing in the most calls. That’s why we track all the way to the enquiry and, when the business lets us, to the sale.",
+          body: "Looking only at clicks, it’s easy to switch off the campaign bringing the most calls. We track to the enquiry.",
         },
       ],
     },
     sectors: {
       title: "We work with businesses that sell through a visit or a phone call",
       intro:
-        "If your customers book an appointment, ask for a quote or try a class before they buy, this is for you. We focus on four sectors:",
+        "If your customers book, ask for a quote or try a class before they buy, this is for you.",
       items: [
         {
           title: "Clinics",
-          body: "First visits for aesthetic and dental treatments, with follow-up designed so patients don’t go cold between the enquiry and the appointment.",
+          body: "First visits for aesthetic and dental treatments, followed up to the appointment.",
         },
         {
           title: "Home improvement",
-          body: "Quote requests for kitchens, bathrooms, solar panels or heat pumps, filtered by area so you’re not driving 80 km to look at a job.",
+          body: "Quotes for kitchens, bathrooms, solar or heat pumps, filtered by area.",
         },
         {
           title: "Estate agents",
-          body: "Homeowners who want to sell and buyers who ask for a viewing, tracked separately so you know what each one costs you.",
+          body: "Sellers and buyers asking for viewings, tracked separately.",
         },
         {
           title: "Schools and training",
-          body: "Sign-ups for courses, exam prep or language classes, starting with a trial lesson or a call with your team.",
+          body: "Sign-ups for courses, exam prep or languages, starting with a trial lesson.",
         },
       ],
       note: "Not on the list? If you sell by appointment, get in touch anyway.",
     },
     update: {
       title: "Every Monday, we write to you",
-      body: "A short WhatsApp or email on how the week went and what we need from you. If something breaks on a Wednesday, you hear from us that same Wednesday.",
+      body: "A short message on how the week went and what we need from you. If something breaks on a Wednesday, you hear about it that Wednesday.",
       label: "A typical Monday (example with made-up numbers)",
       greeting: "Hi Marta, here’s how the week went.",
       lines: [
@@ -263,12 +263,12 @@ export const home: Record<Locale, HomeContent> = {
       items: [
         {
           title: "Everything is in your name.",
-          body: "Ad accounts, pixel and Analytics are set up under your name, so if we ever stop working together, you keep all of it.",
+          body: "Ad accounts, pixel and Analytics are yours. If we ever part ways, you keep it all.",
         },
         { title: "No lock-in.", body: "You pay month to month and can stop whenever you like." },
         {
           title: "You hear the bad news from us.",
-          body: "If a month goes worse or something stops working, we tell you before you spot it in the numbers.",
+          body: "If something goes wrong, we tell you before you see it in the numbers.",
         },
         { title: "Always the same person.", body: "Whoever runs your account is the one answering your WhatsApp." },
       ],
@@ -301,7 +301,7 @@ export const home: Record<Locale, HomeContent> = {
     },
     form: {
       title: "Tell us about your business",
-      body: "We’ll look at your ads, your website and how you’re tracking results, and within two days we’ll send you a video explaining what we’d change. It’s free and there’s no commitment.",
+      body: "We look at your ads, your site and your tracking, and within two days send you a video with what we’d change. Free, no commitment.",
       note: "Someone on our team reads it and replies.",
       labels: {
         name: "Name",

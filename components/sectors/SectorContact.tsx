@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/content"
 import { home } from "@/lib/content"
 import LeadForm from "@/components/home/LeadForm"
+import MobileCta from "@/components/MobileCta"
 
 type SectorContactProps = {
   locale: Locale
@@ -26,6 +27,7 @@ export default function SectorContact({ locale, title, body, tone }: SectorConta
         </div>
         <LeadForm locale={locale} />
       </div>
+      <MobileCta label={home[locale].hero.cta} />
     </section>
   )
 }

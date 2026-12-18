@@ -123,7 +123,7 @@ export default function RenovationsPage({ locale }: { locale: Locale }) {
             <p className="m-0 text-lg leading-[1.6] md:text-[19px]">{t.filters.intro}</p>
           </div>
           <div aria-hidden="true" className="dr-tape mt-14 h-14 rounded-md border-2 border-[var(--ink)] md:h-[72px]" />
-          <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="dr-snap grid gap-x-8 lg:grid-cols-4">
             {t.filters.items.map((item) => (
               <div key={item.title} className="group flex flex-col">
                 <span
