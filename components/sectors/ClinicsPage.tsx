@@ -6,6 +6,7 @@ import FilmStrip from "@/components/FilmStrip"
 import CtaLink from "@/components/home/CtaLink"
 import SectorContact from "@/components/sectors/SectorContact"
 import OtherSectors from "@/components/sectors/OtherSectors"
+import SectorSchema from "@/components/sectors/SectorSchema"
 
 // b = booked check-up, n = new patient dropping in, e = empty slot
 const DIARY = ["bnebn", "nbbeb", "ebnbe", "bebnb", "nbebn"].map((row) => row.split(""))
@@ -17,6 +18,7 @@ export default function ClinicsPage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <SectorSchema locale={locale} sector="clinics" />
       <section className="relative overflow-hidden bg-[var(--teal)] text-[var(--cream)]">
         <div
           aria-hidden="true"

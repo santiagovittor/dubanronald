@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next"
 import Script from "next/script"
 import localFont from "next/font/local"
 import ConsentBanner from "@/components/ConsentBanner"
+import ScrollDepth from "@/components/ScrollDepth"
 import { consentDefaultScript } from "@/lib/consent"
 
 export const viewport: Viewport = {
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {children}
         <ConsentBanner />
+        <ScrollDepth />
       </body>
     </html>
   )

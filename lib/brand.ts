@@ -3,6 +3,7 @@ export const BRAND = {
   mustard: "#E9B949",
   teal: "#0B525B",
   orange: "#C94F1A",
+  rust: "#A63F12",
   cream: "#F4ECDD",
   ink: "#1C1A17",
 }

@@ -1,4 +1,5 @@
 import { isAllowedOrigin, sendCapiEvent } from "@/lib/capi"
+import { sectorFromPath } from "@/lib/sectors"
 import { ATTRIBUTION_KEYS } from "@/lib/attribution"
 
 export const runtime = "nodejs"
@@ -89,7 +90,13 @@ export async function POST(req: Request) {
       fbc: clean(body, "fbc") || undefined,
       phone: lead.whatsapp,
       firstName: lead.name,
-      customData: { lead_source: "form", budget: lead.budget },
+      customData: {
+        lead_source: "form",
+        budget: lead.budget,
+        // snake_case to match the browser pixel (GTM: JS - page_sector)
+        content_category: sectorFromPath(lead.page).replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`),
+        language: clean(body, "locale"),
+      },
     })
   }
 

@@ -60,6 +60,7 @@ export async function sendCapiEvent(req: Request, event: CapiEvent) {
           fbp: event.fbp,
           fbc: event.fbc,
           ph: event.phone ? [sha256(normalizePhone(event.phone))] : undefined,
+          external_id: event.phone ? [sha256(`dr_${normalizePhone(event.phone)}`)] : undefined,
           fn: firstName ? [sha256(firstName)] : undefined,
         },
         custom_data: event.customData ?? {},

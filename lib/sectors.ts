@@ -12,14 +12,21 @@ export const SECTOR_ROUTES: Record<SectorKey, Record<Locale, string>> = {
   schools: { es: "/es/academias", en: "/en/schools" },
 }
 
+// Which sector page a path belongs to, for tracking ("none" on home, legal pages, 404)
+export function sectorFromPath(path: string): SectorKey | "none" {
+  const clean = path.replace(/\/+$/, "")
+  const match = SECTOR_ORDER.find((key) => Object.values(SECTOR_ROUTES[key]).includes(clean))
+  return match ?? "none"
+}
+
 type Meta = { title: string; description: string }
 type Hero = { tag: string; h1: string; sub: string; cta: string; note: string }
 type Contact = { title: string; body: string }
 type Item = { title: string; body: string }
 
-export const sectorCommon: Record<Locale, { others: string; more: string }> = {
-  es: { others: "Otros sectores con los que trabajamos", more: "Cómo trabajamos con" },
-  en: { others: "Other sectors we work with", more: "How we work with" },
+export const sectorCommon: Record<Locale, { others: string; more: string; sectors: string }> = {
+  es: { others: "Otros sectores con los que trabajamos", more: "Cómo trabajamos con", sectors: "Sectores" },
+  en: { others: "Other sectors we work with", more: "How we work with", sectors: "Sectors" },
 }
 
 /* ───────────── Clínicas ───────────── */
@@ -213,7 +220,7 @@ export type RenovationsContent = {
 export const renovations: Record<Locale, RenovationsContent> = {
   es: {
     meta: {
-      title: "Anuncios para empresas de reformas e instaladores | Duban Ronald",
+      title: "Anuncios para reformas e instaladores | Duban Ronald",
       description:
         "Campañas de Meta y Google para reformas, placas solares, aerotermia y climatización. Peticiones de presupuesto filtradas por zona, tipo de obra y plazo.",
     },
@@ -344,9 +351,9 @@ export type RealEstateContent = {
 export const realEstate: Record<Locale, RealEstateContent> = {
   es: {
     meta: {
-      title: "Anuncios para inmobiliarias: captación de propietarios | Duban Ronald",
+      title: "Captación de propietarios para inmobiliarias | Duban Ronald",
       description:
-        "Campañas de Meta y Google para inmobiliarias que necesitan producto: propietarios que quieren vender o alquilar y compradores que piden visita, medidos por separado.",
+        "Campañas de Meta y Google para inmobiliarias que necesitan producto: propietarios que quieren vender o alquilar y compradores que piden visita.",
     },
     hero: {
       tag: "Agencias inmobiliarias",
@@ -392,7 +399,7 @@ export const realEstate: Record<Locale, RealEstateContent> = {
   },
   en: {
     meta: {
-      title: "Ads for estate agents: more homeowners asking for a valuation | Duban Ronald",
+      title: "Valuation leads for estate agents | Duban Ronald",
       description:
         "Meta and Google campaigns for estate agents who need stock: homeowners who want to sell or let, and buyers asking for viewings, tracked separately.",
     },
@@ -461,7 +468,7 @@ export type SchoolsContent = {
 export const schools: Record<Locale, SchoolsContent> = {
   es: {
     meta: {
-      title: "Anuncios para academias de idiomas, oposiciones y formación | Duban Ronald",
+      title: "Anuncios para academias y oposiciones | Duban Ronald",
       description:
         "Campañas de Meta y Google para academias: clases de prueba y llamadas con el centro, con las campañas preparadas antes de cada periodo de matrícula.",
     },
@@ -510,7 +517,7 @@ export const schools: Record<Locale, SchoolsContent> = {
   },
   en: {
     meta: {
-      title: "Ads for language schools, exam prep and training centres | Duban Ronald",
+      title: "Ads for language schools and exam prep | Duban Ronald",
       description:
         "Meta and Google campaigns for schools and academies: trial lessons and calls with your team, with campaigns ready before each enrolment period.",
     },

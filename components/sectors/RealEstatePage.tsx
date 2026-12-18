@@ -6,6 +6,7 @@ import FilmStrip from "@/components/FilmStrip"
 import CtaLink from "@/components/home/CtaLink"
 import SectorContact from "@/components/sectors/SectorContact"
 import OtherSectors from "@/components/sectors/OtherSectors"
+import SectorSchema from "@/components/sectors/SectorSchema"
 
 type Building = {
   height: string
@@ -63,6 +64,7 @@ export default function RealEstatePage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <SectorSchema locale={locale} sector="realEstate" />
       <section className="relative overflow-hidden bg-[var(--ink)] text-[var(--cream)]">
         <div
           aria-hidden="true"

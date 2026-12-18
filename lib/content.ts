@@ -41,9 +41,9 @@ export const EMAIL = "hello@dubanronald.com"
 export const home: Record<Locale, HomeContent> = {
   es: {
     meta: {
-      title: "Duban Ronald | Anuncios en Meta y Google para negocios con cita previa",
+      title: "Agencia de anuncios en Meta y Google | Duban Ronald",
       description:
-        "Llevamos tus anuncios de Meta y Google y todo lo que pasa después del clic: la página, el formulario y el aviso para llamar a tiempo. Diagnóstico gratis en vídeo.",
+        "Llevamos tus anuncios de Meta y Google y lo que pasa después del clic: la página, el formulario y el aviso para llamar a tiempo. Diagnóstico gratis en vídeo.",
     },
     nav: {
       how: "Cómo trabajamos",
@@ -186,7 +186,7 @@ export const home: Record<Locale, HomeContent> = {
   },
   en: {
     meta: {
-      title: "Duban Ronald | Meta and Google ads for appointment-based businesses",
+      title: "Meta and Google Ads agency | Duban Ronald",
       description:
         "We run your Meta and Google ads and everything after the click: the landing page, the form and the alert to call people back in time. Free video audit.",
     },

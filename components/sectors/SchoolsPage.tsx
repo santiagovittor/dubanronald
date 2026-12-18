@@ -6,6 +6,7 @@ import FilmStrip from "@/components/FilmStrip"
 import CtaLink from "@/components/home/CtaLink"
 import SectorContact from "@/components/sectors/SectorContact"
 import OtherSectors from "@/components/sectors/OtherSectors"
+import SectorSchema from "@/components/sectors/SectorSchema"
 
 // Month index → sticker on the example calendar
 const STICKERS: Record<number, { kind: "enrol" | "exams"; tilt: string }> = {
@@ -27,6 +28,7 @@ export default function SchoolsPage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <SectorSchema locale={locale} sector="schools" />
       <section className="dr-notebook relative overflow-hidden bg-[var(--cream)]">
         <span aria-hidden="true" className="absolute inset-y-0 left-3 w-0.5 bg-[var(--rust)] opacity-60 md:left-[64px]" />
         <span aria-hidden="true" className="absolute left-[18px] top-0 hidden h-full flex-col justify-around md:flex">

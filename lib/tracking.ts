@@ -52,8 +52,14 @@ export function trackCtaClick(location: string) {
 }
 
 // The browser half of a lead. The server sends the Conversions API half with the same event_id.
-export function trackLead(method: string, eventId: string) {
-  pushEvent({ event: "generate_lead", lead_method: method, event_id: eventId })
+// lead_budget is the range picked in the form (no personal data goes to the dataLayer).
+export function trackLead(method: string, eventId: string, budget: string) {
+  pushEvent({ event: "generate_lead", lead_method: method, event_id: eventId, lead_budget: budget })
+}
+
+// First interaction with the lead form: the audience of people who started but didn't send it
+export function trackFormStart() {
+  pushEvent({ event: "lead_form_start" })
 }
 
 export function trackContact(method: "email" | "whatsapp") {

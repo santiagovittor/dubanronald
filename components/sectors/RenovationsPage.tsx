@@ -6,6 +6,7 @@ import FilmStrip from "@/components/FilmStrip"
 import CtaLink from "@/components/home/CtaLink"
 import SectorContact from "@/components/sectors/SectorContact"
 import OtherSectors from "@/components/sectors/OtherSectors"
+import SectorSchema from "@/components/sectors/SectorSchema"
 
 const TILE_COUNT = 36
 
@@ -38,6 +39,7 @@ export default function RenovationsPage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <SectorSchema locale={locale} sector="renovations" />
       <section className="dr-blueprint relative overflow-hidden bg-[var(--rust)] text-[var(--cream)]">
         <SiteHeader
           locale={locale}

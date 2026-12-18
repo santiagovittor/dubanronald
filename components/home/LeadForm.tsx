@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/content"
 import { home } from "@/lib/content"
 import { captureAttribution, readAttribution } from "@/lib/attribution"
 import { hasMarketingConsent } from "@/lib/consent"
-import { getCookie, makeEventId, trackLead } from "@/lib/tracking"
+import { getCookie, makeEventId, trackFormStart, trackLead } from "@/lib/tracking"
 import EmailLink from "@/components/EmailLink"
 
 type Field = "name" | "whatsapp" | "website" | "business" | "budget"
@@ -27,6 +27,13 @@ export default function LeadForm({ locale }: { locale: Locale }) {
   const [status, setStatus] = useState<Status>("idle")
   const [honeypot, setHoneypot] = useState("")
   const successRef = useRef<HTMLParagraphElement | null>(null)
+  const started = useRef(false)
+
+  const onFirstFocus = () => {
+    if (started.current) return
+    started.current = true
+    trackFormStart()
+  }
 
   useEffect(() => {
     captureAttribution()
@@ -79,7 +86,7 @@ export default function LeadForm({ locale }: { locale: Locale }) {
         }),
       })
       if (!res.ok) throw new Error(String(res.status))
-      trackLead("form", eventId)
+      trackLead("form", eventId, values.budget)
       setStatus("success")
     } catch {
       setStatus("error")
@@ -103,7 +110,7 @@ export default function LeadForm({ locale }: { locale: Locale }) {
   const errorClass = "text-sm text-[var(--mustard)]"
 
   return (
-    <form noValidate onSubmit={onSubmit} className="grid gap-3.5">
+    <form noValidate onSubmit={onSubmit} onFocus={onFirstFocus} className="grid gap-3.5">
       <label className={fieldClass}>
         {t.labels.name}
         <input
