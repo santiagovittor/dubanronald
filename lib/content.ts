@@ -4,10 +4,10 @@ type Pair = { title: string; body: string }
 
 export type HomeContent = {
   meta: { title: string; description: string }
-  nav: { how: string; who: string; faq: string; cta: string; otherLang: string; otherLangHref: string }
+  nav: { how: string; who: string; faq: string; cta: string; otherLang: string; otherLangHref: string; tagline: string }
   hero: { tag: string; h1: string; sub: string; cta: string; note: string }
   problems: { title: string; items: Pair[] }
-  sectors: { title: string; intro: string; items: Pair[]; note: string }
+  sectors: { title: string; intro: string; items: Pair[]; note: Pair }
   update: {
     title: string
     body: string
@@ -33,7 +33,7 @@ export type HomeContent = {
     success: string
     error: string
   }
-  footer: { cookies: string; cookiesHref: string; cookieSettings: string }
+  footer: { cookies: string; cookiesHref: string; cookieSettings: string; signoff: string; contact: string; legal: string }
 }
 
 export const EMAIL = "hello@dubanronald.com"
@@ -52,6 +52,7 @@ export const home: Record<Locale, HomeContent> = {
       cta: "Diagnóstico gratis",
       otherLang: "EN",
       otherLangHref: "/en",
+      tagline: "Publicidad · Meta y Google",
     },
     hero: {
       tag: "Para negocios que trabajan con cita previa",
@@ -99,7 +100,7 @@ export const home: Record<Locale, HomeContent> = {
           body: "Matrículas para cursos, oposiciones o idiomas, desde una clase de prueba.",
         },
       ],
-      note: "¿Tu negocio no está en la lista? Si vendes con cita previa, escríbenos igual.",
+      note: { title: "¿Tu negocio no está en la lista?", body: "Si vendes con cita previa, escríbenos igual." },
     },
     update: {
       title: "Todos los lunes te escribimos",
@@ -182,7 +183,14 @@ export const home: Record<Locale, HomeContent> = {
         "Recibido. Te escribimos por WhatsApp en cuanto lo veamos, y en dos días tienes el vídeo con el diagnóstico.",
       error: "No se ha podido enviar. Prueba otra vez o escríbenos a",
     },
-    footer: { cookies: "Política de cookies", cookiesHref: "/es/cookies", cookieSettings: "Configurar cookies" },
+    footer: {
+      cookies: "Política de cookies",
+      cookiesHref: "/es/cookies",
+      cookieSettings: "Configurar cookies",
+      signoff: "Hacemos que suene el teléfono.",
+      contact: "Contacto",
+      legal: "Legal",
+    },
   },
   en: {
     meta: {
@@ -197,6 +205,7 @@ export const home: Record<Locale, HomeContent> = {
       cta: "Free audit",
       otherLang: "ES",
       otherLangHref: "/es",
+      tagline: "Advertising · Meta & Google",
     },
     hero: {
       tag: "For businesses that run on appointments",
@@ -244,7 +253,7 @@ export const home: Record<Locale, HomeContent> = {
           body: "Sign-ups for courses, exam prep or languages, starting with a trial lesson.",
         },
       ],
-      note: "Not on the list? If you sell by appointment, get in touch anyway.",
+      note: { title: "Not on the list?", body: "If you sell by appointment, get in touch anyway." },
     },
     update: {
       title: "Every Monday, we write to you",
@@ -320,6 +329,13 @@ export const home: Record<Locale, HomeContent> = {
       success: "Got it. We’ll message you on WhatsApp as soon as we see it, and you’ll have the video audit within two days.",
       error: "Something went wrong. Try again or email us at",
     },
-    footer: { cookies: "Cookie policy", cookiesHref: "/cookies", cookieSettings: "Cookie settings" },
+    footer: {
+      cookies: "Cookie policy",
+      cookiesHref: "/cookies",
+      cookieSettings: "Cookie settings",
+      signoff: "We make the phone ring.",
+      contact: "Contact",
+      legal: "Legal",
+    },
   },
 }

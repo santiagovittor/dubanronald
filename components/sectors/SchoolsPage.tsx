@@ -7,6 +7,7 @@ import CtaLink from "@/components/home/CtaLink"
 import SectorContact from "@/components/sectors/SectorContact"
 import OtherSectors from "@/components/sectors/OtherSectors"
 import SectorSchema from "@/components/sectors/SectorSchema"
+import NoteChip from "@/components/NoteChip"
 
 // Month index → sticker on the example calendar
 const STICKERS: Record<number, { kind: "enrol" | "exams"; tilt: string }> = {
@@ -63,7 +64,9 @@ export default function SchoolsPage({ locale }: { locale: Locale }) {
               >
                 {t.hero.cta}
               </CtaLink>
-              <span className="text-[15px] font-medium text-[var(--muted)]">{t.hero.note}</span>
+              <NoteChip icon="play" tone="light">
+                {t.hero.note}
+              </NoteChip>
             </div>
           </div>
 
@@ -205,7 +208,7 @@ export default function SchoolsPage({ locale }: { locale: Locale }) {
         <OtherSectors locale={locale} current="schools" />
       </main>
 
-      <Footer locale={locale} />
+      <Footer locale={locale} ctaHref="#contacto" />
     </>
   )
 }

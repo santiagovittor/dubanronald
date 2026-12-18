@@ -7,6 +7,7 @@ import CtaLink from "@/components/home/CtaLink"
 import SectorContact from "@/components/sectors/SectorContact"
 import OtherSectors from "@/components/sectors/OtherSectors"
 import SectorSchema from "@/components/sectors/SectorSchema"
+import NoteChip from "@/components/NoteChip"
 
 // b = booked check-up, n = new patient dropping in, e = empty slot
 const DIARY = ["bnebn", "nbbeb", "ebnbe", "bebnb", "nbebn"].map((row) => row.split(""))
@@ -52,7 +53,9 @@ export default function ClinicsPage({ locale }: { locale: Locale }) {
               >
                 {t.hero.cta}
               </CtaLink>
-              <span className="text-[15px] font-medium text-[var(--cream-muted)]">{t.hero.note}</span>
+              <NoteChip icon="play" tone="dark">
+                {t.hero.note}
+              </NoteChip>
             </div>
           </div>
 
@@ -181,7 +184,7 @@ export default function ClinicsPage({ locale }: { locale: Locale }) {
         <OtherSectors locale={locale} current="clinics" />
       </main>
 
-      <Footer locale={locale} />
+      <Footer locale={locale} ctaHref="#contacto" />
     </>
   )
 }

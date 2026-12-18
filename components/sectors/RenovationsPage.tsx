@@ -7,6 +7,7 @@ import CtaLink from "@/components/home/CtaLink"
 import SectorContact from "@/components/sectors/SectorContact"
 import OtherSectors from "@/components/sectors/OtherSectors"
 import SectorSchema from "@/components/sectors/SectorSchema"
+import NoteChip from "@/components/NoteChip"
 
 const TILE_COUNT = 36
 
@@ -65,7 +66,9 @@ export default function RenovationsPage({ locale }: { locale: Locale }) {
               >
                 {t.hero.cta}
               </CtaLink>
-              <span className="text-[15px] font-medium text-[var(--cream-muted)]">{t.hero.note}</span>
+              <NoteChip icon="play" tone="dark">
+                {t.hero.note}
+              </NoteChip>
             </div>
           </div>
 
@@ -169,7 +172,7 @@ export default function RenovationsPage({ locale }: { locale: Locale }) {
         <OtherSectors locale={locale} current="renovations" />
       </main>
 
-      <Footer locale={locale} />
+      <Footer locale={locale} ctaHref="#contacto" />
     </>
   )
 }

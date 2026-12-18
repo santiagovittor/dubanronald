@@ -8,6 +8,7 @@ import Phone from "@/components/home/Phone"
 import SectorIcon from "@/components/home/SectorIcon"
 import LeadForm from "@/components/home/LeadForm"
 import MobileCta from "@/components/MobileCta"
+import NoteChip from "@/components/NoteChip"
 import { SECTOR_ORDER, SECTOR_ROUTES, sectorCommon } from "@/lib/sectors"
 
 const PROBLEM_STYLES = [
@@ -64,7 +65,11 @@ export default function HomePage({ locale }: { locale: Locale }) {
               >
                 {t.hero.cta}
               </CtaLink>
-              <span className="w-full text-center text-[15px] font-medium sm:w-auto sm:text-left">{t.hero.note}</span>
+              <span className="flex w-full justify-center sm:w-auto">
+                <NoteChip icon="play" tone="light">
+                  {t.hero.note}
+                </NoteChip>
+              </span>
             </div>
           </div>
           <div className="order-1 flex justify-end md:order-2 md:justify-center">
@@ -112,12 +117,36 @@ export default function HomePage({ locale }: { locale: Locale }) {
                 </a>
               ))}
             </div>
-            <p className="mb-0 mt-8 text-[17px]">
-              {t.sectors.note}{" "}
-              <CtaLink href="#contacto" location="sectors" className="dr-link font-semibold text-[var(--ink)]">
-                {t.hero.cta} <span className="dr-arrow">→</span>
-              </CtaLink>
-            </p>
+            <div className="relative mt-12">
+              <span aria-hidden="true" className="absolute -top-[13px] left-24 z-10 bg-[var(--mustard-soft)] px-1.5 sm:left-32">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--ink)" strokeWidth="1.8" strokeLinecap="round">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12" />
+                </svg>
+              </span>
+              <div className="flex flex-col overflow-hidden rounded-2xl border-2 border-dashed border-[var(--ink)] bg-[var(--cream)] sm:flex-row sm:items-stretch">
+                <span
+                  aria-hidden="true"
+                  className="dr-display flex items-center justify-center bg-[var(--ink)] px-8 py-4 text-[52px] leading-none text-[var(--mustard)] sm:py-0"
+                >
+                  ?
+                </span>
+                <div className="flex-1 px-6 py-5 sm:px-8 sm:py-6">
+                  <p className="dr-display m-0 text-[26px] leading-[1.1]">{t.sectors.note.title}</p>
+                  <p className="mb-0 mt-1.5 text-[17px] leading-snug">{t.sectors.note.body}</p>
+                </div>
+                <div className="flex items-center px-6 pb-6 sm:py-6 sm:pl-0 sm:pr-8">
+                  <CtaLink
+                    href="#contacto"
+                    location="sectors"
+                    className="dr-btn w-full gap-2 bg-[var(--teal)] px-6 py-3.5 text-[var(--cream)] sm:w-auto"
+                  >
+                    {t.hero.cta} <span className="dr-arrow">→</span>
+                  </CtaLink>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -198,14 +227,18 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <div>
               <h2 className="dr-display m-0 text-[clamp(2.5rem,5vw,4.25rem)] leading-none">{t.form.title}</h2>
               <p className="mt-6 text-lg leading-[1.6] md:text-[19px]">{t.form.body}</p>
-              <p className="mt-4 text-base text-[var(--cream-muted)]">{t.form.note}</p>
+              <p className="mb-0 mt-7">
+                <NoteChip icon="dr" tone="dark">
+                  {t.form.note}
+                </NoteChip>
+              </p>
             </div>
             <LeadForm locale={locale} />
           </div>
         </section>
       </main>
 
-      <Footer locale={locale} />
+      <Footer locale={locale} ctaHref="#contacto" />
       <MobileCta label={t.hero.cta} />
     </>
   )

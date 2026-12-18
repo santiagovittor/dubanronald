@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/content"
 import { home } from "@/lib/content"
 import LeadForm from "@/components/home/LeadForm"
 import MobileCta from "@/components/MobileCta"
+import NoteChip from "@/components/NoteChip"
 
 type SectorContactProps = {
   locale: Locale
@@ -23,7 +24,11 @@ export default function SectorContact({ locale, title, body, tone }: SectorConta
         <div>
           <h2 className="dr-display m-0 text-[clamp(2.4rem,4.6vw,4rem)] leading-[1.02]">{title}</h2>
           <p className="mt-6 text-lg leading-[1.6] md:text-[19px]">{body}</p>
-          <p className="mt-4 text-base text-[var(--cream-muted)]">{home[locale].form.note}</p>
+          <p className="mb-0 mt-7">
+            <NoteChip icon="dr" tone="dark">
+              {home[locale].form.note}
+            </NoteChip>
+          </p>
         </div>
         <LeadForm locale={locale} />
       </div>
